@@ -22,6 +22,16 @@ document.addEventListener("DOMContentLoaded", () => {
       installation: "Instalação por profissional especializado",
       effects: "Consultar descrição do implante.",
       limitations: "Verificar requisitos e limitações na fonte.",
+
+      damage: "Não informado / verificar regras",
+      damageType: "Não definido",
+      combatEffects: "Consultar efeitos específicos do implante.",
+      bonuses: "Nenhum bônus numérico cadastrado.",
+      requirements: "A confirmar no livro ou definir com o mestre.",
+      slots: "A confirmar no livro.",
+      installationLevel: "A confirmar",
+      mechanicsStatus: "Pendente de confirmação",
+
       source: "Adaptação RED CORPORATION",
       ...data
     });
@@ -189,6 +199,44 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   // ==========================================
+  // IDENTIFICAÇÃO DAS REGRAS
+  // ==========================================
+
+  cyberware.forEach(item => {
+    if (item.system === "red") {
+      item.mechanicsStatus =
+        item.source.includes("Adaptação")
+          ? "Adaptação RED CORPORATION"
+          : "Referência RED — confirmar no livro";
+    } else {
+      item.mechanicsStatus = "Adaptação RED CORPORATION";
+    }
+
+    if (item.category === "Armas") {
+      item.damage = "A definir conforme arma e sistema de combate.";
+      item.damageType = "Corpo a corpo / especial";
+      item.combatEffects = item.description;
+    }
+
+    if (item.category === "Defensivo") {
+      item.combatEffects = item.description;
+      item.damage = "Não aplicável ou dano reativo a definir.";
+    }
+
+    if (item.category === "Membros") {
+      item.bonuses = "Bônus físicos e de mobilidade a confirmar.";
+    }
+
+    if (item.category === "Ocular" || item.category === "Auditivo") {
+      item.bonuses = "Bônus de percepção a confirmar.";
+    }
+
+    if (item.category === "Neural") {
+      item.bonuses = "Bônus neurais e de interface a confirmar.";
+    }
+  });
+
+  // ==========================================
   // INTERFACE
   // ==========================================
 
@@ -213,62 +261,126 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="arsenal-filters" id="cyberware-category-filters">
-        <button type="button" class="arsenal-filter active" data-category="todas">TODAS AS CATEGORIAS</button>
+        <button type="button" class="arsenal-filter active" data-category="todas">
+          TODAS AS CATEGORIAS
+        </button>
       </div>
     </div>
 
     <p id="cyberware-count" class="weapon-system"></p>
+
     <div id="cyberware-grid" class="arsenal-grid"></div>
+
+    <section class="cyberware-rules">
+      <span class="eyebrow">SYSTEM / RULES</span>
+      <h3>Regras de instalação</h3>
+
+      <div class="cyberware-rules-grid">
+        <article>
+          <strong>ESPAÇOS</strong>
+          <p>Implantes podem ocupar espaços de opções. O limite e os requisitos dependem da categoria e dos componentes fundamentais.</p>
+        </article>
+
+        <article>
+          <strong>HUMANIDADE</strong>
+          <p>A perda de Humanidade depende do implante. Não instale valores genéricos como se fossem oficiais.</p>
+        </article>
+
+        <article>
+          <strong>INSTALAÇÃO</strong>
+          <p>Instalações podem exigir clínica, hospital ou profissional especializado, conforme o procedimento.</p>
+        </article>
+
+        <article>
+          <strong>ADAPTAÇÕES</strong>
+          <p>Implantes de 2077 e expansões caseiras precisam de aprovação e balanceamento do mestre.</p>
+        </article>
+      </div>
+    </section>
 
     <div class="cyberware-note">
       <strong>NOTA DO BANCO DE DADOS</strong>
-      <p>Os registros de Cyberpunk 2077 são adaptações para campanhas de RPG.
-      Valores de Humanity Loss, preços e requisitos mecânicos devem ser definidos
-      ou confirmados pelo mestre. Não são apresentados como regras oficiais de RED.</p>
+      <p>
+        Os registros de Cyberpunk 2077 são adaptações para campanhas de RPG.
+        Valores de dano, bônus, Humanity Loss, preços e requisitos mecânicos
+        ainda precisam ser confirmados ou definidos pelo mestre.
+        O sistema identifica os campos pendentes sem apresentar estimativas
+        como regras oficiais.
+      </p>
     </div>
   `;
 
   // ==========================================
-  // FILTROS DE CATEGORIA AUTOMÁTICOS
+  // FILTROS AUTOMÁTICOS
   // ==========================================
 
-  const categoryContainer = page.querySelector("#cyberware-category-filters");
+  const categoryContainer =
+    page.querySelector("#cyberware-category-filters");
 
-  const categories = [...new Set(cyberware.map(item => item.category))];
+  const categories = [...new Set(
+    cyberware.map(item => item.category)
+  )].sort();
 
   categories.forEach(category => {
     const button = document.createElement("button");
+
     button.type = "button";
     button.className = "arsenal-filter";
     button.dataset.category = category;
     button.textContent = category.toUpperCase();
+
     categoryContainer.appendChild(button);
   });
 
   // ==========================================
-  // ESTILOS DO MÓDULO
+  // ESTILOS
   // ==========================================
 
   const style = document.createElement("style");
 
   style.textContent = `
-    .cyberware-note {
+    .cyberware-note,
+    .cyberware-rules {
       margin-top: 28px;
-      padding: 18px;
+      padding: 20px;
       background: #151515;
       border-left: 3px solid #ed2929;
       color: #aaa;
       line-height: 1.6;
     }
 
-    .cyberware-note strong {
+    .cyberware-note strong,
+    .cyberware-rules strong {
       color: #ed2929;
       font-size: 12px;
       letter-spacing: 1px;
     }
 
-    .cyberware-note p {
+    .cyberware-note p,
+    .cyberware-rules p {
       margin-bottom: 0;
+    }
+
+    .cyberware-rules h3 {
+      color: #eee;
+      margin: 8px 0 18px;
+    }
+
+    .cyberware-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cyberware-rules-grid article {
+      padding: 14px;
+      background: #1b1b1b;
+      border: 1px solid #292929;
+    }
+
+    .cyberware-rules-grid p {
+      margin-top: 8px;
+      font-size: 13px;
     }
 
     .cyberware-modal {
@@ -289,8 +401,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     .cyberware-modal-content {
       position: relative;
-      width: min(720px, 100%);
-      max-height: 85vh;
+      width: min(850px, 100%);
+      max-height: 88vh;
       overflow-y: auto;
       padding: 30px;
       background: #111;
@@ -336,6 +448,19 @@ document.addEventListener("DOMContentLoaded", () => {
       font-size: 14px;
     }
 
+    .cyberware-modal-section {
+      margin-top: 25px;
+      padding-top: 18px;
+      border-top: 1px solid #292929;
+    }
+
+    .cyberware-modal-section h3 {
+      color: #ed2929;
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
     .cyberware-modal-close {
       position: absolute;
       top: 12px;
@@ -347,8 +472,19 @@ document.addEventListener("DOMContentLoaded", () => {
       cursor: pointer;
     }
 
-    @media(max-width: 500px) {
-      .cyberware-modal-grid {
+    .cyberware-status {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 9px;
+      border: 1px solid #633;
+      color: #ed7777;
+      font-size: 10px;
+      letter-spacing: .8px;
+    }
+
+    @media(max-width: 600px) {
+      .cyberware-modal-grid,
+      .cyberware-rules-grid {
         grid-template-columns: 1fr;
       }
 
@@ -382,10 +518,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const title = document.createElement("h2");
   const description = document.createElement("p");
 
+  const status = document.createElement("span");
+  status.className = "cyberware-status";
+
   const details = document.createElement("div");
   details.className = "cyberware-modal-grid";
 
-  content.append(close, system, title, description, details);
+  const combatSection = document.createElement("section");
+  combatSection.className = "cyberware-modal-section";
+
+  const combatTitle = document.createElement("h3");
+  combatTitle.textContent = "COMBATE E ATRIBUTOS";
+
+  const combatDetails = document.createElement("div");
+  combatDetails.className = "cyberware-modal-grid";
+
+  combatSection.append(combatTitle, combatDetails);
+
+  const installationSection = document.createElement("section");
+  installationSection.className = "cyberware-modal-section";
+
+  const installationTitle = document.createElement("h3");
+  installationTitle.textContent = "INSTALAÇÃO E REQUISITOS";
+
+  const installationDetails = document.createElement("div");
+  installationDetails.className = "cyberware-modal-grid";
+
+  installationSection.append(
+    installationTitle,
+    installationDetails
+  );
+
+  content.append(
+    close,
+    system,
+    title,
+    description,
+    status,
+    details,
+    combatSection,
+    installationSection
+  );
+
   modal.appendChild(content);
   document.body.appendChild(modal);
 
@@ -396,15 +570,35 @@ document.addEventListener("DOMContentLoaded", () => {
   close.addEventListener("click", closeModal);
 
   modal.addEventListener("click", event => {
-    if (event.target === modal) closeModal();
+    if (event.target === modal) {
+      closeModal();
+    }
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeModal();
+    if (event.key === "Escape") {
+      closeModal();
+    }
   });
+
+  function createStat(label, value) {
+    const box = document.createElement("div");
+    box.className = "cyberware-modal-stat";
+
+    const heading = document.createElement("span");
+    heading.textContent = label;
+
+    const text = document.createElement("strong");
+    text.textContent = value || "Não informado";
+
+    box.append(heading, text);
+
+    return box;
+  }
 
   function openCyberware(id) {
     const item = cyberware.find(entry => entry.id === id);
+
     if (!item) return;
 
     system.textContent = item.system === "red"
@@ -413,33 +607,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     title.textContent = item.name;
     description.textContent = item.description;
+    status.textContent = item.mechanicsStatus;
 
     details.replaceChildren();
+    combatDetails.replaceChildren();
+    installationDetails.replaceChildren();
 
-    const fields = [
+    [
       ["Sistema", item.system === "red" ? "Cyberpunk RED" : "Cyberpunk 2077"],
       ["Categoria", item.category],
       ["Localização", item.location],
       ["Humanidade", item.humanity],
       ["Preço", item.price],
-      ["Instalação", item.installation],
+      ["Fonte", item.source],
       ["Efeitos", item.effects],
-      ["Limitações", item.limitations],
-      ["Fonte", item.source]
-    ];
+      ["Limitações", item.limitations]
+    ].forEach(([label, value]) => {
+      details.appendChild(createStat(label, value));
+    });
 
-    fields.forEach(([label, value]) => {
-      const box = document.createElement("div");
-      box.className = "cyberware-modal-stat";
+    [
+      ["Dano", item.damage],
+      ["Tipo de dano", item.damageType],
+      ["Efeitos de combate", item.combatEffects],
+      ["Atributos e perícias", item.bonuses]
+    ].forEach(([label, value]) => {
+      combatDetails.appendChild(createStat(label, value));
+    });
 
-      const heading = document.createElement("span");
-      heading.textContent = label;
-
-      const text = document.createElement("strong");
-      text.textContent = value || "Não informado";
-
-      box.append(heading, text);
-      details.appendChild(box);
+    [
+      ["Requisitos", item.requirements],
+      ["Espaços ocupados", item.slots],
+      ["Instalação", item.installation],
+      ["Nível de instalação", item.installationLevel]
+    ].forEach(([label, value]) => {
+      installationDetails.appendChild(createStat(label, value));
     });
 
     modal.classList.add("open");
@@ -474,7 +676,10 @@ document.addEventListener("DOMContentLoaded", () => {
         item.effects,
         item.limitations,
         item.source,
-        item.system
+        item.system,
+        item.damage,
+        item.bonuses,
+        item.requirements
       ].join(" ").toLowerCase();
 
       const matchesSearch = searchable.includes(term);
@@ -499,6 +704,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const empty = document.createElement("div");
       empty.className = "arsenal-empty";
       empty.textContent = "NENHUM IMPLANTE ENCONTRADO.";
+
       grid.appendChild(empty);
       return;
     }
@@ -509,6 +715,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const badge = document.createElement("span");
       badge.className = "weapon-system";
+
       badge.textContent = item.system === "red"
         ? "CYBERPUNK RED"
         : "CYBERPUNK 2077";
@@ -571,6 +778,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   categoryContainer.addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
+
     if (!button) return;
 
     selectedCategory = button.dataset.category;
@@ -644,12 +852,22 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(item => !item.id || !item.name || !item.description)
       .map(item => item.id || item.name || "Registro sem identificação");
 
+    const missingMechanics = cyberware
+      .filter(item =>
+        !item.damage ||
+        !item.bonuses ||
+        !item.requirements ||
+        !item.slots
+      )
+      .map(item => item.name);
+
     const valid =
       cyberware.length === 90 &&
       redCount === 45 &&
       count2077 === 45 &&
       duplicateIds.length === 0 &&
-      missingData.length === 0;
+      missingData.length === 0 &&
+      missingMechanics.length === 0;
 
     console.log("------------------------------------");
     console.log("RED CORPORATION - AUDITORIA CYBERWARE");
@@ -659,6 +877,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("TOTAL:", cyberware.length);
     console.log("IDs duplicados:", duplicateIds.length ? duplicateIds : "Nenhum");
     console.log("Registros incompletos:", missingData.length ? missingData : "Nenhum");
+    console.log("Campos mecânicos ausentes:", missingMechanics.length ? missingMechanics : "Nenhum");
     console.log(valid ? "CYBERWARE VALIDADO." : "ERRO NA AUDITORIA.");
     console.log("------------------------------------");
 
@@ -668,6 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
       total: cyberware.length,
       duplicateIds,
       missingData,
+      missingMechanics,
       valid
     };
   }
