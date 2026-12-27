@@ -3,13 +3,14 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("RED CORPORATION: módulo Cyberware inicializado.");
 
   const page = document.querySelector("#page-cyberware");
+
   if (!page) {
     console.error("Seção #page-cyberware não encontrada.");
     return;
   }
 
   // ==========================================
-  // BANCO INDEPENDENTE DE CYBERWARE
+  // BANCO DE DADOS
   // ==========================================
 
   const cyberware = [];
@@ -25,6 +26,25 @@ document.addEventListener("DOMContentLoaded", () => {
       ...data
     });
   }
+
+  function addBatch(items, system, prefix, source) {
+    items.forEach(([id, name, category, location, description]) => {
+      addCyberware({
+        id: `${prefix}-${id}`,
+        name,
+        system,
+        category,
+        location,
+        description,
+        effects: description,
+        source
+      });
+    });
+  }
+
+  // ==========================================
+  // CYBERPUNK RED - 25 ORIGINAIS
+  // ==========================================
 
   const redItems = [
     ["neural-link","Neural Link","Neural","Neural","Conexão neural que permite a comunicação entre o cérebro e equipamentos cibernéticos."],
@@ -54,18 +74,50 @@ document.addEventListener("DOMContentLoaded", () => {
     ["shift-tacts","Shift Tacts","Externo","Pele","Modificação cosmética que altera a aparência da pele."]
   ];
 
-  redItems.forEach(([id, name, category, location, description]) => {
-    addCyberware({
-      id: `red-cyberware-${id}`,
-      name,
-      system: "red",
-      category,
-      location,
-      description,
-      effects: description,
-      source: "Cyberpunk RED — referência de catálogo. Confirmar dados mecânicos no livro."
-    });
-  });
+  addBatch(
+    redItems,
+    "red",
+    "red-cyberware",
+    "Cyberpunk RED — referência de catálogo. Confirmar dados mecânicos no livro."
+  );
+
+  // ==========================================
+  // CYBERPUNK RED - 20 EXPANSÕES
+  // ==========================================
+
+  const redExpansion = [
+    ["linear-frame-sigma","Linear Frame Sigma","Membros","Corpo","Estrutura cibernética de suporte físico que amplia a capacidade de força do usuário."],
+    ["linear-frame-beta","Linear Frame Beta","Membros","Corpo","Estrutura de suporte corporal de alto desempenho para aprimoramento físico."],
+    ["wolvers","Wolvers","Armas","Braços","Lâminas retráteis instaladas nos braços para combate próximo."],
+    ["rippers","Rippers","Armas","Dedos","Lâminas retráteis instaladas nos dedos."],
+    ["scratchers","Scratchers","Armas","Dedos","Garras cibernéticas para ataques e escalada."],
+    ["popup-melee-weapon","Popup Melee Weapon","Armas","Braços","Arma corpo a corpo escondida dentro de um membro cibernético."],
+    ["popup-shield","Popup Shield","Defensivo","Braços","Escudo retrátil integrado a um membro cibernético."],
+    ["tool-hand","Tool Hand","Membros","Mãos","Mão modificada para receber ferramentas e acessórios especializados."],
+    ["grapple-hand","Grapple Hand","Membros","Mãos","Mecanismo de agarramento integrado à mão cibernética."],
+    ["cyberfinger","Cyberfinger","Membros","Dedos","Dedo cibernético substituto com espaço para modificações."],
+    ["cyberarm-holster","Cyberarm Holster","Membros","Braços","Compartimento oculto para armazenar pequenos objetos em um braço cibernético."],
+    ["cyberarm-smg","Cyberarm SMG","Armas","Braços","Sistema experimental de arma compacta integrada ao braço."],
+    ["cyberoptic-camera","Cyberoptic Camera","Ocular","Cabeça","Câmera integrada ao sistema ocular para registrar imagens."],
+    ["microvideo","Microvideo","Ocular","Cabeça","Sistema de gravação de vídeo em miniatura integrado ao olho."],
+    ["targeting-scope","Targeting Scope","Ocular","Cabeça","Módulo de assistência visual para identificação e acompanhamento de alvos."],
+    ["anti-dazzle","Anti-Dazzle","Ocular","Cabeça","Filtro ocular contra clarões e excesso repentino de luminosidade."],
+    ["nasal-filter-upgrade","Advanced Nasal Filters","Interno","Cabeça","Versão adaptada de filtros nasais para proteção contra contaminantes."],
+    ["skinwatch","Skinwatch","Externo","Pele","Dispositivo de relógio integrado à superfície da pele."],
+    ["cyberlimb-hydraulics","Hydraulic Cyberlimb","Membros","Braços e pernas","Sistema hidráulico experimental para membros cibernéticos."],
+    ["cyberlimb-reinforcement","Reinforced Cyberlimb","Membros","Braços e pernas","Reforço estrutural de membros artificiais para suportar maior esforço."]
+  ];
+
+  addBatch(
+    redExpansion,
+    "red",
+    "red-expansion",
+    "Adaptação RED CORPORATION para Cyberpunk RED. Confirmar compatibilidade e regras com o mestre."
+  );
+
+  // ==========================================
+  // CYBERPUNK 2077 - 25 ORIGINAIS
+  // ==========================================
 
   const items2077 = [
     ["kiroshi-optics","Kiroshi Optics","Ocular","Cabeça","Sistema óptico cibernético com recursos de análise visual."],
@@ -95,18 +147,46 @@ document.addEventListener("DOMContentLoaded", () => {
     ["pain-editor","Pain Editor","Interno","Corpo","Sistema de controle da percepção de dor."]
   ];
 
-  items2077.forEach(([id, name, category, location, description]) => {
-    addCyberware({
-      id: `cp2077-cyberware-${id}`,
-      name,
-      system: "2077",
-      category,
-      location,
-      description,
-      effects: description,
-      source: "Cyberpunk 2077 — adaptação RED CORPORATION para RPG."
-    });
-  });
+  addBatch(
+    items2077,
+    "2077",
+    "cp2077-cyberware",
+    "Cyberpunk 2077 — adaptação RED CORPORATION para RPG."
+  );
+
+  // ==========================================
+  // CYBERPUNK 2077 - 20 EXPANSÕES
+  // ==========================================
+
+  const expansion2077 = [
+    ["optical-camo","Optical Camo","Externo","Corpo","Sistema de camuflagem óptica que dificulta a identificação visual do usuário."],
+    ["reflex-tuner","Reflex Tuner","Neural","Neural","Sistema que auxilia na resposta do usuário diante de ameaças."],
+    ["synaptic-accelerator","Synaptic Accelerator","Neural","Neural","Implante de aceleração da resposta neural."],
+    ["visual-cortex-support","Visual Cortex Support","Ocular","Cabeça","Módulo de assistência para processamento e análise visual."],
+    ["trajectory-analysis","Trajectory Analysis","Ocular","Cabeça","Sistema de análise de trajetórias e movimentação de projéteis."],
+    ["threat-detector","Threat Detector","Ocular","Cabeça","Assistência visual para identificação de ameaças próximas."],
+    ["night-vision","Night Vision","Ocular","Cabeça","Sistema de visão aprimorada em ambientes escuros."],
+    ["thermal-optics","Thermal Optics","Ocular","Cabeça","Sistema óptico adaptado para leitura de assinaturas térmicas."],
+    ["titanium-bones","Titanium Bones","Interno","Esqueleto","Reforço estrutural do esqueleto com componentes metálicos."],
+    ["dense-marrow","Dense Marrow","Interno","Esqueleto","Modificação estrutural para aprimoramento da resistência corporal."],
+    ["microrotors","Microrotors","Interno","Corpo","Componentes mecânicos para assistência de movimentos."],
+    ["bionic-lungs","Bionic Lungs","Interno","Pulmões","Sistema respiratório artificial de alto desempenho."],
+    ["lynx-paws","Lynx Paws","Membros","Pernas","Modificação dos pés para movimentação silenciosa."],
+    ["shock-n-awe","Shock-N-Awe","Defensivo","Corpo","Sistema defensivo que libera uma descarga elétrica em situações específicas."],
+    ["electroshock-implant","Electroshock Implant","Defensivo","Corpo","Implante experimental que produz descargas elétricas."],
+    ["nano-relays","Nano Relays","Neural","Neural","Rede de comunicação interna para componentes cibernéticos."],
+    ["mechatronic-hand","Mechatronic Hand","Membros","Mãos","Mão artificial com mecanismos de precisão."],
+    ["hydraulic-ram","Hydraulic Ram","Membros","Braços","Sistema hidráulico de assistência para movimentos de força."],
+    ["limb-stabilizer","Limb Stabilizer","Membros","Braços","Sistema de estabilização para membros cibernéticos."],
+    ["dermal-weave","Dermal Weave","Interno","Pele","Malha tecnológica implantada sob a pele para proteção corporal."]
+  ];
+
+  addBatch(
+    expansion2077,
+    "2077",
+    "cp2077-expansion",
+    "Adaptação RED CORPORATION inspirada em Cyberpunk 2077. Não representa estatísticas oficiais do jogo."
+  );
 
   // ==========================================
   // INTERFACE
@@ -134,13 +214,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="arsenal-filters" id="cyberware-category-filters">
         <button type="button" class="arsenal-filter active" data-category="todas">TODAS AS CATEGORIAS</button>
-        <button type="button" class="arsenal-filter" data-category="Ocular">OCULAR</button>
-        <button type="button" class="arsenal-filter" data-category="Auditivo">AUDITIVO</button>
-        <button type="button" class="arsenal-filter" data-category="Neural">NEURAL</button>
-        <button type="button" class="arsenal-filter" data-category="Membros">MEMBROS</button>
-        <button type="button" class="arsenal-filter" data-category="Interno">INTERNO</button>
-        <button type="button" class="arsenal-filter" data-category="Externo">EXTERNO</button>
-        <button type="button" class="arsenal-filter" data-category="Armas">ARMAS</button>
       </div>
     </div>
 
@@ -156,10 +229,28 @@ document.addEventListener("DOMContentLoaded", () => {
   `;
 
   // ==========================================
+  // FILTROS DE CATEGORIA AUTOMÁTICOS
+  // ==========================================
+
+  const categoryContainer = page.querySelector("#cyberware-category-filters");
+
+  const categories = [...new Set(cyberware.map(item => item.category))];
+
+  categories.forEach(category => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "arsenal-filter";
+    button.dataset.category = category;
+    button.textContent = category.toUpperCase();
+    categoryContainer.appendChild(button);
+  });
+
+  // ==========================================
   // ESTILOS DO MÓDULO
   // ==========================================
 
   const style = document.createElement("style");
+
   style.textContent = `
     .cyberware-note {
       margin-top: 28px;
@@ -266,10 +357,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   `;
+
   document.head.appendChild(style);
 
   // ==========================================
-  // MODAL DE DETALHES
+  // MODAL
   // ==========================================
 
   const modal = document.createElement("div");
@@ -321,6 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     title.textContent = item.name;
     description.textContent = item.description;
+
     details.replaceChildren();
 
     const fields = [
@@ -364,7 +457,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedCategory = "todas";
 
   const systemButtons = page.querySelectorAll("[data-system]");
-  const categoryButtons = page.querySelectorAll("[data-category]");
+
+  function getCategoryButtons() {
+    return page.querySelectorAll("[data-category]");
+  }
 
   function renderCyberware() {
     const term = search.value.toLowerCase().trim();
@@ -382,15 +478,21 @@ document.addEventListener("DOMContentLoaded", () => {
       ].join(" ").toLowerCase();
 
       const matchesSearch = searchable.includes(term);
+
       const matchesSystem =
-        selectedSystem === "todos" || item.system === selectedSystem;
+        selectedSystem === "todos" ||
+        item.system === selectedSystem;
+
       const matchesCategory =
-        selectedCategory === "todas" || item.category === selectedCategory;
+        selectedCategory === "todas" ||
+        item.category === selectedCategory;
 
       return matchesSearch && matchesSystem && matchesCategory;
     });
 
-    count.textContent = `${filtered.length} / ${cyberware.length} REGISTROS ENCONTRADOS`;
+    count.textContent =
+      `${filtered.length} / ${cyberware.length} REGISTROS ENCONTRADOS`;
+
     grid.replaceChildren();
 
     if (!filtered.length) {
@@ -443,7 +545,10 @@ document.addEventListener("DOMContentLoaded", () => {
       button.type = "button";
       button.className = "weapon-details";
       button.textContent = "CONSULTAR IMPLANTE";
-      button.addEventListener("click", () => openCyberware(item.id));
+
+      button.addEventListener("click", () => {
+        openCyberware(item.id);
+      });
 
       card.append(badge, name, desc, stats, button);
       grid.appendChild(card);
@@ -464,27 +569,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  categoryButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category;
+  categoryContainer.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
 
-      categoryButtons.forEach(item => {
-        item.classList.toggle("active", item === button);
-      });
+    selectedCategory = button.dataset.category;
 
-      renderCyberware();
+    getCategoryButtons().forEach(item => {
+      item.classList.toggle("active", item === button);
     });
+
+    renderCyberware();
   });
 
   // ==========================================
-  // NAVEGAÇÃO DO CARTÃO DA BIBLIOTECA
+  // NAVEGAÇÃO DA BIBLIOTECA
   // ==========================================
 
   document.querySelectorAll(".feature-card").forEach(card => {
     const heading = card.querySelector("h4");
 
-    if (heading && heading.textContent.trim().toUpperCase() === "CYBERWARE") {
+    if (
+      heading &&
+      heading.textContent.trim().toUpperCase() === "CYBERWARE"
+    ) {
       card.style.cursor = "pointer";
+
       card.addEventListener("click", () => {
         document.querySelectorAll(".page-view").forEach(section => {
           section.hidden = true;
@@ -493,7 +603,10 @@ document.addEventListener("DOMContentLoaded", () => {
         page.hidden = false;
 
         document.querySelectorAll(".nav-item").forEach(item => {
-          item.classList.toggle("active", item.dataset.page === "cyberware");
+          item.classList.toggle(
+            "active",
+            item.dataset.page === "cyberware"
+          );
         });
 
         const pageTitle = document.querySelector("#page-title");
@@ -502,28 +615,41 @@ document.addEventListener("DOMContentLoaded", () => {
         if (pageTitle) pageTitle.textContent = "Cyberware";
         if (breadcrumb) breadcrumb.textContent = "CYBERWARE";
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
       });
     }
   });
 
   // ==========================================
-  // AUDITORIA
+  // AUDITORIA AUTOMÁTICA
   // ==========================================
 
   function auditCyberware() {
-    const redCount = cyberware.filter(item => item.system === "red").length;
-    const count2077 = cyberware.filter(item => item.system === "2077").length;
+    const redCount = cyberware.filter(
+      item => item.system === "red"
+    ).length;
+
+    const count2077 = cyberware.filter(
+      item => item.system === "2077"
+    ).length;
 
     const duplicateIds = cyberware
       .map(item => item.id)
       .filter((id, index, array) => array.indexOf(id) !== index);
 
+    const missingData = cyberware
+      .filter(item => !item.id || !item.name || !item.description)
+      .map(item => item.id || item.name || "Registro sem identificação");
+
     const valid =
-      redCount === 25 &&
-      count2077 === 25 &&
-      cyberware.length === 50 &&
-      duplicateIds.length === 0;
+      cyberware.length === 90 &&
+      redCount === 45 &&
+      count2077 === 45 &&
+      duplicateIds.length === 0 &&
+      missingData.length === 0;
 
     console.log("------------------------------------");
     console.log("RED CORPORATION - AUDITORIA CYBERWARE");
@@ -532,11 +658,23 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("CYBERPUNK 2077:", count2077);
     console.log("TOTAL:", cyberware.length);
     console.log("IDs duplicados:", duplicateIds.length ? duplicateIds : "Nenhum");
+    console.log("Registros incompletos:", missingData.length ? missingData : "Nenhum");
     console.log(valid ? "CYBERWARE VALIDADO." : "ERRO NA AUDITORIA.");
     console.log("------------------------------------");
 
-    return { redCount, count2077, total: cyberware.length, duplicateIds, valid };
+    return {
+      redCount,
+      count2077,
+      total: cyberware.length,
+      duplicateIds,
+      missingData,
+      valid
+    };
   }
+
+  // ==========================================
+  // INICIALIZAÇÃO
+  // ==========================================
 
   renderCyberware();
 
@@ -546,6 +684,6 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("A AUDITORIA DO CYBERWARE ENCONTROU PROBLEMAS.");
   }
 
-  // Disponibiliza uma cópia de consulta no console.
   window.RED_CORPORATION_CYBERWARE = cyberware;
 });
+
