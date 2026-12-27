@@ -407,8 +407,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // CYBERPUNK RED - 10 MODELOS ADICIONAIS
-  // EXPANSÃO DO CATÁLOGO PARA 74 REGISTROS
+  // CYBERPUNK RED - MODELOS ADICIONAIS
+  // TOTAL DE 10 MODELOS PERSONALIZADOS
   // ==========================================
 
   const additionalRedWeapons = [
@@ -598,7 +598,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================================
   // CYBERPUNK 2077 - REFERÊNCIAS
-  // JOGO BASE - SEM PHANTOM LIBERTY
   // ==========================================
 
   const weapons2077 = [];
@@ -743,13 +742,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ==========================================
   // CYBERPUNK 2077 - ARMAS ARREMESSÁVEIS
+  // BLUE FANG FICA APENAS NA LISTA ICÔNICA
   // ==========================================
 
   [
     ["Knife","Faca arremessável"],
     ["Neurotoxin Knife","Faca química"],
     ["Headhunter","Faca icônica arremessável"],
-    ["Blue Fang","Faca icônica arremessável"],
     ["Claw","Machado arremessável"],
     ["Tomahawk","Machado arremessável"]
   ].forEach(([name, type]) => {
@@ -1236,22 +1235,91 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCategoryButtons();
 
   // ==========================================
-  // INICIALIZAÇÃO E CONFERÊNCIA
+  // CONFERÊNCIA AUTOMÁTICA DO CATÁLOGO
+  // ==========================================
+
+  function auditArsenal() {
+    const redCount = weapons.filter(
+      item => item.system === "red"
+    ).length;
+
+    const count2077 = weapons.filter(
+      item => item.system === "2077"
+    ).length;
+
+    const totalCount = weapons.length;
+
+    const duplicateIds = weapons
+      .map(item => item.id)
+      .filter((id, index, array) => array.indexOf(id) !== index);
+
+    const expected = {
+      red: 74,
+      cp2077: 119,
+      total: 193
+    };
+
+    console.log("------------------------------------");
+    console.log("RED CORPORATION - RELATÓRIO DO ARSENAL");
+    console.log("------------------------------------");
+
+    console.log(`CYBERPUNK RED: ${redCount}`);
+    console.log(`CYBERPUNK 2077: ${count2077}`);
+    console.log(`TOTAL: ${totalCount}`);
+
+    console.log(
+      redCount === expected.red
+        ? "RED: CONTAGEM CORRETA."
+        : `ERRO: ESPERADOS ${expected.red}, ENCONTRADOS ${redCount}.`
+    );
+
+    console.log(
+      count2077 === expected.cp2077
+        ? "2077: CONTAGEM CORRETA."
+        : `ERRO: ESPERADOS ${expected.cp2077}, ENCONTRADOS ${count2077}.`
+    );
+
+    console.log(
+      totalCount === expected.total
+        ? "ARSENAL: TOTAL CORRETO."
+        : `ERRO: ESPERADOS ${expected.total}, ENCONTRADOS ${totalCount}.`
+    );
+
+    if (duplicateIds.length > 0) {
+      console.error("IDs DUPLICADOS:", duplicateIds);
+    } else {
+      console.log("TODOS OS IDs SÃO ÚNICOS.");
+    }
+
+    console.log("------------------------------------");
+
+    return {
+      redCount,
+      count2077,
+      totalCount,
+      duplicateIds,
+      valid:
+        redCount === expected.red &&
+        count2077 === expected.cp2077 &&
+        totalCount === expected.total &&
+        duplicateIds.length === 0
+    };
+  }
+
+  // ==========================================
+  // INICIALIZAÇÃO
   // ==========================================
 
   renderWeapons();
   navigateTo("dashboard");
 
-  const redCount = weapons.filter(item => item.system === "red").length;
-  const count2077 = weapons.filter(item => item.system === "2077").length;
+  const arsenalAudit = auditArsenal();
 
-  console.log(`CYBERPUNK RED: ${redCount} registros.`);
-  console.log(`CYBERPUNK 2077: ${count2077} registros.`);
-  console.log(`ARSENAL TOTAL: ${weapons.length} registros.`);
-
-  if (redCount !== 74) {
+  if (!arsenalAudit.valid) {
     console.error(
-      `ATENÇÃO: eram esperados 74 registros RED, mas foram encontrados ${redCount}.`
+      "A AUDITORIA DO ARSENAL ENCONTROU PROBLEMAS. VERIFIQUE AS CONTAGENS E OS IDs."
     );
+  } else {
+    console.log("RED CORPORATION: ARSENAL VALIDADO COM SUCESSO.");
   }
 });
