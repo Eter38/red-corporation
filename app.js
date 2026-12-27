@@ -23,11 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   function navigateTo(page) {
-    const targetPage = document.querySelector(`#page-${page}`);
-    if (!targetPage) return;
+    const target = document.querySelector(`#page-${page}`);
+    if (!target) return;
 
     pages.forEach(section => section.hidden = true);
-    targetPage.hidden = false;
+    target.hidden = false;
 
     menuItems.forEach(item => {
       item.classList.toggle("active", item.dataset.page === page);
@@ -47,51 +47,82 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // ARSENAL - ELEMENTOS
+  // ELEMENTOS DO ARSENAL
   // ==========================================
 
   const searchInput = document.querySelector("#weapon-search");
+  const weaponGrid = document.querySelector("#weapon-grid");
+  const weaponCount = document.querySelector("#weapon-count");
+
   const systemFilters = document.querySelectorAll(
     "#system-filters .arsenal-filter"
   );
-  const categoryFilters = document.querySelectorAll(
-    "#category-filters .arsenal-filter"
-  );
 
-  const weaponGrid = document.querySelector("#weapon-grid");
-  const weaponCount = document.querySelector("#weapon-count");
+  let categoryFilters = [];
 
   let selectedSystem = "todos";
   let selectedCategory = "todas";
 
   // ==========================================
-  // FUNÇÃO DE CADASTRO
+  // CATEGORIAS
   // ==========================================
 
-  function weapon(data) {
-    return {
-      id: data.id,
-      name: data.name,
-      system: "red",
-      category: data.category,
-      weaponType: data.type || data.category,
-      description: data.description || "",
-      skill: data.skill || "Não especificada",
-      damage: data.damage || "Não informado",
-      magazine: data.magazine || "Não informado",
-      rof: data.rof ?? "Não informado",
-      hands: data.hands || "Não informado",
-      concealable: data.concealable || "Não informado",
-      ammo: data.ammo || "Não informado",
-      price: data.price || "Não informado",
-      quality: data.quality || "Padrão",
-      special: data.special || "Nenhuma característica especial.",
-      source: "Cyberpunk RED - Livro básico"
-    };
+  const categoryContainer = document.querySelector("#category-filters");
+
+  const extraCategories = [
+    ["arcos", "ARCOS E BESTAS"]
+  ];
+
+  if (categoryContainer) {
+    extraCategories.forEach(([value, label]) => {
+      if (!categoryContainer.querySelector(
+        `[data-category="${value}"]`
+      )) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "arsenal-filter";
+        button.dataset.category = value;
+        button.textContent = label;
+        categoryContainer.appendChild(button);
+      }
+    });
+  }
+
+  function updateCategoryButtons() {
+    categoryFilters = document.querySelectorAll(
+      "#category-filters .arsenal-filter"
+    );
+
+    categoryFilters.forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+
+        categoryFilters.forEach(filter => {
+          filter.classList.toggle("active", filter === button);
+        });
+
+        renderWeapons();
+      });
+    });
   }
 
   // ==========================================
-  // ARMAS BÁSICAS - À DISTÂNCIA
+  // BANCO DE ARMAS - CYBERPUNK RED
+  // ==========================================
+
+  const weapons = [];
+
+  function addWeapon(data) {
+    weapons.push({
+      system: "red",
+      quality: "Padrão",
+      special: "Nenhuma característica especial.",
+      ...data
+    });
+  }
+
+  // ==========================================
+  // ARMAS BÁSICAS À DISTÂNCIA
   // ==========================================
 
   const rangedWeapons = [
@@ -99,434 +130,311 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "red-medium-pistol",
       name: "Pistola Média",
       category: "pistolas",
-      type: "Pistola média",
+      weaponType: "Pistola média",
       skill: "Handgun",
       damage: "2d6",
       magazine: "12 (M Pistol)",
       rof: 2,
-      hands: "1",
+      hands: 1,
       concealable: "Sim",
       ammo: "Pistola",
       price: "50 eb",
-      description: "Pistola de uso geral, equilibrada entre dano e capacidade.",
-      special: "Nenhuma."
+      description: "Pistola equilibrada para uso cotidiano."
     },
     {
       id: "red-heavy-pistol",
       name: "Pistola Pesada",
       category: "pistolas",
-      type: "Pistola pesada",
+      weaponType: "Pistola pesada",
       skill: "Handgun",
       damage: "3d6",
       magazine: "8 (H Pistol)",
       rof: 2,
-      hands: "1",
+      hands: 1,
       concealable: "Sim",
       ammo: "Pistola",
       price: "100 eb",
-      description: "Pistola de maior poder de impacto.",
-      special: "Nenhuma."
+      description: "Pistola de maior poder de impacto."
     },
     {
       id: "red-very-heavy-pistol",
       name: "Pistola Muito Pesada",
       category: "pistolas",
-      type: "Pistola muito pesada",
+      weaponType: "Pistola muito pesada",
       skill: "Handgun",
       damage: "4d6",
       magazine: "8 (VH Pistol)",
       rof: 1,
-      hands: "1",
+      hands: 1,
       concealable: "Não",
       ammo: "Pistola",
       price: "100 eb",
-      description: "Pistola de alto impacto e cadência reduzida.",
-      special: "Nenhuma."
+      description: "Pistola de alto dano e cadência reduzida."
     },
     {
       id: "red-smg",
       name: "SMG",
       category: "submetralhadoras",
-      type: "Submetralhadora",
+      weaponType: "SMG",
       skill: "Handgun",
       damage: "2d6",
       magazine: "30 (M Pistol)",
       rof: 1,
-      hands: "1",
+      hands: 1,
       concealable: "Sim",
       ammo: "Pistola",
       price: "100 eb",
-      description: "Arma automática compacta.",
-      special: "Autofire (3) e fogo supressivo."
+      description: "Submetralhadora compacta.",
+      special: "Autofire (3) e Suppressive Fire."
     },
     {
       id: "red-heavy-smg",
       name: "SMG Pesada",
       category: "submetralhadoras",
-      type: "Submetralhadora pesada",
+      weaponType: "SMG pesada",
       skill: "Handgun",
       damage: "3d6",
       magazine: "40 (H Pistol)",
       rof: 1,
-      hands: "1",
+      hands: 1,
       concealable: "Não",
       ammo: "Pistola",
       price: "100 eb",
       description: "Submetralhadora de maior calibre.",
-      special: "Autofire (3) e fogo supressivo."
+      special: "Autofire (3) e Suppressive Fire."
     },
     {
       id: "red-shotgun",
       name: "Escopeta",
       category: "escopetas",
-      type: "Escopeta",
+      weaponType: "Escopeta",
       skill: "Shoulder Arms",
       damage: "5d6",
       magazine: "4 (Slug)",
       rof: 1,
-      hands: "2",
+      hands: 2,
       concealable: "Não",
-      ammo: "Slug / Cartucho",
+      ammo: "Slug / Shotgun Shell",
       price: "500 eb",
-      description: "Arma de alto impacto, utilizada em combates de curta distância.",
-      special: "Pode utilizar cartuchos de escopeta."
+      description: "Arma de alto impacto.",
+      special: "Pode disparar Shotgun Shell."
     },
     {
       id: "red-assault-rifle",
       name: "Rifle de Assalto",
       category: "rifles",
-      type: "Rifle de assalto",
+      weaponType: "Rifle de assalto",
       skill: "Shoulder Arms",
       damage: "5d6",
       magazine: "25 (Rifle)",
       rof: 1,
-      hands: "2",
+      hands: 2,
       concealable: "Não",
       ammo: "Rifle",
       price: "500 eb",
-      description: "Rifle versátil para confrontos de média e longa distância.",
-      special: "Autofire (4) e fogo supressivo."
+      description: "Rifle versátil para combates em diferentes distâncias.",
+      special: "Autofire (4) e Suppressive Fire."
     },
     {
       id: "red-sniper-rifle",
       name: "Rifle de Precisão",
       category: "rifles",
-      type: "Rifle de precisão",
+      weaponType: "Rifle de precisão",
       skill: "Shoulder Arms",
       damage: "5d6",
       magazine: "4 (Rifle)",
       rof: 1,
-      hands: "2",
+      hands: 2,
       concealable: "Não",
       ammo: "Rifle",
       price: "500 eb",
-      description: "Rifle projetado para disparos precisos a longas distâncias.",
-      special: "Nenhuma."
+      description: "Rifle voltado para disparos de longa distância."
     },
     {
-      id: "red-bow",
-      name: "Arco",
+      id: "red-bows",
+      name: "Arcos e Bestas",
       category: "arcos",
-      type: "Arco",
+      weaponType: "Arco / Besta",
       skill: "Archery",
       damage: "4d6",
-      magazine: "1 flecha",
+      magazine: "N/A (Arrow)",
       rof: 1,
-      hands: "2",
+      hands: 2,
       concealable: "Não",
       ammo: "Flechas",
       price: "100 eb",
-      description: "Arma de disparo manual que utiliza flechas.",
-      special: "Utiliza munição do tipo flecha."
-    },
-    {
-      id: "red-crossbow",
-      name: "Besta",
-      category: "arcos",
-      type: "Besta",
-      skill: "Archery",
-      damage: "4d6",
-      magazine: "1 flecha",
-      rof: 1,
-      hands: "2",
-      concealable: "Não",
-      ammo: "Flechas",
-      price: "100 eb",
-      description: "Arma mecânica de disparo de flechas.",
-      special: "Utiliza munição do tipo flecha."
+      description: "Armas de disparo que utilizam flechas."
     },
     {
       id: "red-grenade-launcher",
       name: "Lança-granadas",
       category: "pesadas",
-      type: "Lança-granadas",
+      weaponType: "Lança-granadas",
       skill: "Heavy Weapons",
       damage: "6d6",
-      magazine: "2 granadas",
+      magazine: "2 (Grenade)",
       rof: 1,
-      hands: "2",
+      hands: 2,
       concealable: "Não",
       ammo: "Granadas",
       price: "500 eb",
-      description: "Arma pesada de lançamento de explosivos.",
+      description: "Arma pesada de lançamento de granadas.",
       special: "Explosivo."
     },
     {
       id: "red-rocket-launcher",
       name: "Lança-foguetes",
       category: "pesadas",
-      type: "Lança-foguetes",
+      weaponType: "Lança-foguetes",
       skill: "Heavy Weapons",
       damage: "8d6",
-      magazine: "1 foguete",
+      magazine: "1 (Rocket)",
       rof: 1,
-      hands: "2",
+      hands: 2,
       concealable: "Não",
       ammo: "Foguetes",
       price: "500 eb",
-      description: "Lançador pesado de projéteis explosivos.",
+      description: "Lançador de foguetes explosivos.",
       special: "Explosivo."
     }
-  ].map(weapon);
+  ];
+
+  rangedWeapons.forEach(addWeapon);
 
   // ==========================================
-  // ARMAS BÁSICAS - CORPO A CORPO
+  // ARMAS CORPO A CORPO
   // ==========================================
 
   const meleeWeapons = [
     {
-      id: "red-combat-knife",
-      name: "Faca de Combate",
-      type: "Arma corpo a corpo leve",
+      id: "red-light-melee",
+      name: "Arma Corpo a Corpo Leve",
       category: "corpo-a-corpo",
+      weaponType: "Leve",
+      skill: "Melee Weapon",
       damage: "1d6",
+      magazine: "Não aplicável",
       rof: 2,
       hands: "Varia conforme o modelo",
       concealable: "Sim",
       price: "50 eb",
-      description: "Lâmina compacta para combate próximo."
+      description: "Exemplos: faca de combate e tomahawk."
     },
     {
-      id: "red-tomahawk",
-      name: "Tomahawk",
-      type: "Arma corpo a corpo leve",
+      id: "red-medium-melee",
+      name: "Arma Corpo a Corpo Média",
       category: "corpo-a-corpo",
-      damage: "1d6",
-      rof: 2,
-      hands: "Varia conforme o modelo",
-      concealable: "Sim",
-      price: "50 eb",
-      description: "Machadinha compacta que também pode ser arremessada."
-    },
-    {
-      id: "red-baseball-bat",
-      name: "Taco de Beisebol",
-      type: "Arma corpo a corpo média",
-      category: "corpo-a-corpo",
+      weaponType: "Média",
+      skill: "Melee Weapon",
       damage: "2d6",
+      magazine: "Não aplicável",
       rof: 2,
       hands: "Varia conforme o modelo",
       concealable: "Não",
       price: "50 eb",
-      description: "Arma contundente improvisada ou adaptada para combate."
+      description: "Exemplos: taco de beisebol, pé de cabra e facão."
     },
     {
-      id: "red-crowbar",
-      name: "Pé de Cabra",
-      type: "Arma corpo a corpo média",
+      id: "red-heavy-melee",
+      name: "Arma Corpo a Corpo Pesada",
       category: "corpo-a-corpo",
-      damage: "2d6",
-      rof: 2,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "50 eb",
-      description: "Ferramenta robusta que também pode ser usada como arma."
-    },
-    {
-      id: "red-machete",
-      name: "Facão",
-      type: "Arma corpo a corpo média",
-      category: "corpo-a-corpo",
-      damage: "2d6",
-      rof: 2,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "50 eb",
-      description: "Lâmina de tamanho intermediário."
-    },
-    {
-      id: "red-lead-pipe",
-      name: "Cano de Chumbo",
-      type: "Arma corpo a corpo pesada",
-      category: "corpo-a-corpo",
+      weaponType: "Pesada",
+      skill: "Melee Weapon",
       damage: "3d6",
+      magazine: "Não aplicável",
       rof: 2,
       hands: "Varia conforme o modelo",
       concealable: "Não",
       price: "100 eb",
-      description: "Arma contundente de grande impacto."
+      description: "Exemplos: cano de chumbo, espada e taco com espinhos."
     },
     {
-      id: "red-sword",
-      name: "Espada",
-      type: "Arma corpo a corpo pesada",
+      id: "red-very-heavy-melee",
+      name: "Arma Corpo a Corpo Muito Pesada",
       category: "corpo-a-corpo",
-      damage: "3d6",
-      rof: 2,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "100 eb",
-      description: "Arma de lâmina para combate próximo."
-    },
-    {
-      id: "red-spiked-bat",
-      name: "Taco com Espinhos",
-      type: "Arma corpo a corpo pesada",
-      category: "corpo-a-corpo",
-      damage: "3d6",
-      rof: 2,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "100 eb",
-      description: "Arma contundente modificada com pontas metálicas."
-    },
-    {
-      id: "red-chainsaw",
-      name: "Motosserra",
-      type: "Arma corpo a corpo muito pesada",
-      category: "corpo-a-corpo",
+      weaponType: "Muito pesada",
+      skill: "Melee Weapon",
       damage: "4d6",
+      magazine: "Não aplicável",
       rof: 1,
       hands: "Varia conforme o modelo",
       concealable: "Não",
       price: "500 eb",
-      description: "Ferramenta motorizada adaptada para combate."
-    },
-    {
-      id: "red-sledgehammer",
-      name: "Marreta",
-      type: "Arma corpo a corpo muito pesada",
-      category: "corpo-a-corpo",
-      damage: "4d6",
-      rof: 1,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "500 eb",
-      description: "Arma contundente de grande massa."
-    },
-    {
-      id: "red-helicopter-blades",
-      name: "Pás de Helicóptero",
-      type: "Arma corpo a corpo muito pesada",
-      category: "corpo-a-corpo",
-      damage: "4d6",
-      rof: 1,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "500 eb",
-      description: "Exemplo de objeto pesado adaptado para combate."
-    },
-    {
-      id: "red-naginata",
-      name: "Naginata",
-      type: "Arma corpo a corpo muito pesada",
-      category: "corpo-a-corpo",
-      damage: "4d6",
-      rof: 1,
-      hands: "Varia conforme o modelo",
-      concealable: "Não",
-      price: "500 eb",
-      description: "Arma de haste com lâmina."
+      description: "Exemplos: motosserra, marreta e naginata."
     }
-  ].map(weapon);
+  ];
+
+  meleeWeapons.forEach(addWeapon);
 
   // ==========================================
-  // MODELOS COMERCIAIS
-  // Exemplos de fabricantes do livro
+  // MODELOS COMERCIAIS DO LIVRO
   // ==========================================
 
   const brandExamples = [
-    ["Dai Lung Streetmaster", "Pistola Média", "Poor"],
-    ["Federated Arms X-9mm", "Pistola Média", "Standard"],
-    ["Militech Avenger", "Pistola Média", "Excellent"],
+    ["Dai Lung Streetmaster", "red-medium-pistol", "Poor"],
+    ["Federated Arms X-9mm", "red-medium-pistol", "Standard"],
+    ['Militech "Avenger"', "red-medium-pistol", "Excellent"],
 
-    ["Dai Lung Magnum", "Pistola Pesada", "Poor"],
-    ["Mustang Arms Mark III", "Pistola Pesada", "Standard"],
-    ["Nova Cityhunter", "Pistola Pesada", "Excellent"],
+    ["Dai Lung Magnum", "red-heavy-pistol", "Poor"],
+    ['Mustang Arms "Mark III"', "red-heavy-pistol", "Standard"],
+    ['Nova "Cityhunter"', "red-heavy-pistol", "Excellent"],
 
-    ["Federated Arms Super Chief", "Pistola Muito Pesada", "Poor"],
-    ["Sternmeyer P-35", "Pistola Muito Pesada", "Standard"],
-    ["Militech Boomer Buster", "Pistola Muito Pesada", "Excellent"],
+    ['Federated Arms "Super Chief"', "red-very-heavy-pistol", "Poor"],
+    ["Sternmeyer P-35", "red-very-heavy-pistol", "Standard"],
+    ['Militech "Boomer Buster"', "red-very-heavy-pistol", "Excellent"],
 
-    ["GunMart Sherwood", "Arco", "Poor"],
-    ["Eagletech Tomcat", "Arco", "Standard"],
-    ["Eagletech Bearcat", "Arco", "Excellent"],
+    ['GunMart "Sherwood"', "red-bows", "Poor"],
+    ['Eagletech "Tomcat"', "red-bows", "Standard"],
+    ['Eagletech "Bearcat"', "red-bows", "Excellent"],
 
-    ["GunMart Hunter", "Besta", "Poor"],
-    ["Eagletech Striker", "Besta", "Standard"],
-    ["Eagletech Scorpion", "Besta", "Excellent"],
+    ['GunMart "Hunter"', "red-bows", "Poor"],
+    ['Eagletech "Striker"', "red-bows", "Standard"],
+    ['Eagletech "Scorpion"', "red-bows", "Excellent"],
 
-    ["Federated Arms Tech-Assault III", "SMG", "Poor"],
-    ["Militech Mini-Gat", "SMG", "Standard"],
-    ["Arasaka Minami 10", "SMG", "Excellent"],
+    ["Federated Arms Tech-Assault III", "red-smg", "Poor"],
+    ['Militech "Mini-Gat"', "red-smg", "Standard"],
+    ['Arasaka "Minami 10"', "red-smg", "Excellent"],
 
-    ["Chadran Arms City Reaper", "SMG Pesada", "Poor"],
-    ["Sternmeyer SMG-21", "SMG Pesada", "Standard"],
-    ["Militech Viper", "SMG Pesada", "Excellent"],
+    ['Chadran Arms "City Reaper"', "red-heavy-smg", "Poor"],
+    ["Sternmeyer SMG-21", "red-heavy-smg", "Standard"],
+    ['Militech "Viper"', "red-heavy-smg", "Excellent"],
 
-    ["GunMart Home Defender", "Escopeta", "Poor"],
-    ["Arasaka Rapid Assault", "Escopeta", "Standard"],
-    ["Militech Bulldog", "Escopeta", "Excellent"],
+    ['GunMart "Home Defender"', "red-shotgun", "Poor"],
+    ['Arasaka "Rapid Assault"', "red-shotgun", "Standard"],
+    ['Militech "Bulldog"', "red-shotgun", "Excellent"],
 
-    ["Chadran Arms Jungle Reaper", "Rifle de Assalto", "Poor"],
-    ["Militech Ronin", "Rifle de Assalto", "Standard"],
-    ["Militech Dragon", "Rifle de Assalto", "Excellent"],
+    ['Chadran Arms "Jungle Reaper"', "red-assault-rifle", "Poor"],
+    ['Militech "Ronin"', "red-assault-rifle", "Standard"],
+    ['Militech "Dragon"', "red-assault-rifle", "Excellent"],
 
-    ["GunMart Snipe-Star", "Rifle de Precisão", "Poor"],
-    ["Nomad Long Rifle", "Rifle de Precisão", "Standard"],
-    ["Arasaka WSSA Sniper System", "Rifle de Precisão", "Excellent"],
+    ['GunMart "Snipe-Star"', "red-sniper-rifle", "Poor"],
+    ['Nomad "Long Rifle"', "red-sniper-rifle", "Standard"],
+    ["Arasaka WSSA Sniper System", "red-sniper-rifle", "Excellent"],
 
-    ["Towa Manufacturing Type-G", "Lança-granadas", "Poor"],
-    ["Militech Mini-Grenade", "Lança-granadas", "Standard"],
-    ["Tsunami Arms Type-18", "Lança-granadas", "Excellent"],
+    ["Towa Manufacturing Type-G", "red-grenade-launcher", "Poor"],
+    ['Militech "Mini-Grenade"', "red-grenade-launcher", "Standard"],
+    ["Tsunami Arms Type-18", "red-grenade-launcher", "Excellent"],
 
-    ["Towa Manufacturing Type-R", "Lança-foguetes", "Poor"],
-    ["Militech Urban", "Lança-foguetes", "Standard"],
-    ["Militech Hotshot", "Lança-foguetes", "Excellent"]
+    ["Towa Manufacturing Type-R", "red-rocket-launcher", "Poor"],
+    ['Militech "Urban"', "red-rocket-launcher", "Standard"],
+    ['Militech "Hotshot"', "red-rocket-launcher", "Excellent"]
   ];
 
-  const baseByName = {
-    "Pistola Média": "red-medium-pistol",
-    "Pistola Pesada": "red-heavy-pistol",
-    "Pistola Muito Pesada": "red-very-heavy-pistol",
-    "SMG": "red-smg",
-    "SMG Pesada": "red-heavy-smg",
-    "Escopeta": "red-shotgun",
-    "Rifle de Assalto": "red-assault-rifle",
-    "Rifle de Precisão": "red-sniper-rifle",
-    "Arco": "red-bow",
-    "Besta": "red-crossbow",
-    "Lança-granadas": "red-grenade-launcher",
-    "Lança-foguetes": "red-rocket-launcher"
-  };
+  brandExamples.forEach((entry, index) => {
+    const [name, baseId, quality] = entry;
+    const base = rangedWeapons.find(item => item.id === baseId);
 
-  const allBaseWeapons = [...rangedWeapons, ...meleeWeapons];
+    if (!base) return;
 
-  const brandWeapons = brandExamples.map((entry, index) => {
-    const [name, baseName, quality] = entry;
-    const base = allBaseWeapons.find(
-      item => item.id === baseByName[baseName]
-    );
-
-    return {
+    addWeapon({
       ...base,
       id: `red-brand-${index + 1}`,
       name,
-      description: `Modelo comercial de ${baseName}. Exemplo de qualidade ${quality.toLowerCase()} apresentado no livro básico.`,
       quality,
-      price: "Consultar preço conforme qualidade da categoria",
-      special: base.special
-    };
+      description: `Modelo comercial de ${base.weaponType}. Qualidade ${quality}.`,
+      price: "Consultar preço conforme qualidade da arma.",
+      source: "Livro básico - Exemplos de fabricantes"
+    });
   });
 
   // ==========================================
@@ -537,260 +445,153 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       id: "red-exotic-air-pistol",
       name: "Air Pistol",
-      type: "Pistola exótica",
-      category: "exoticas",
-      skill: "Handgun",
-      damage: "Sem dano convencional",
-      magazine: "Conforme pistola-base",
-      rof: 1,
-      hands: "1",
-      concealable: "Conforme pistola-base",
-      ammo: "Bolas de tinta / ácido",
+      weaponType: "Pistola muito pesada exótica",
+      baseId: "red-very-heavy-pistol",
+      description: "Pistola que dispara bolas de tinta ou ácido.",
       price: "100 eb",
-      description: "Pistola muito pesada adaptada para disparar bolas de tinta ou ácido.",
-      special: "O disparo não causa dano convencional. Bolas de ácido podem reduzir a proteção da armadura atingida."
+      special: "Bolas de tinta não causam dano. Bolas de ácido reduzem em 1 o SP da armadura atingida."
     },
     {
       id: "red-exotic-battleglove",
       name: "Battleglove",
-      type: "Equipamento exótico",
-      category: "exoticas",
-      skill: "Especial",
-      damage: "Conforme opções instaladas",
-      magazine: "Não aplicável",
-      rof: "Conforme opção",
-      hands: "1",
-      concealable: "Não",
+      weaponType: "Equipamento exótico",
+      baseId: null,
+      description: "Manopla pesada com espaços para opções de Cyberarm e Cyberlimb.",
       price: "1.000 eb",
-      description: "Manopla pesada que pode armazenar opções de Cyberarm ou Cyberlimb.",
-      special: "Possui três espaços para opções de cyberware."
+      special: "Contém três espaços para opções de cyberware."
     },
     {
       id: "red-exotic-hurricane",
       name: "Constitution Arms Hurricane Assault Weapon",
-      type: "Escopeta exótica",
-      category: "exoticas",
-      skill: "Shoulder Arms",
-      damage: "5d6",
-      magazine: "Conforme escopeta-base",
-      rof: 2,
-      hands: "2",
-      concealable: "Não",
-      ammo: "Cartuchos de escopeta",
+      weaponType: "Escopeta exótica",
+      baseId: "red-shotgun",
+      description: "Escopeta de assalto especializada.",
       price: "5.000 eb",
-      description: "Escopeta de assalto de alta potência.",
       special: "ROF 2. Requer BODY 11 ou superior."
     },
     {
       id: "red-exotic-dartgun",
       name: "Dartgun",
-      type: "Pistola exótica",
-      category: "exoticas",
-      skill: "Handgun",
-      damage: "Conforme flecha utilizada",
-      magazine: "Conforme pistola-base",
-      rof: 1,
-      hands: "1",
-      concealable: "Conforme pistola-base",
-      ammo: "Flechas não básicas",
+      weaponType: "Pistola muito pesada exótica",
+      baseId: "red-very-heavy-pistol",
+      description: "Pistola que dispara flechas não básicas.",
       price: "100 eb",
-      description: "Pistola muito pesada adaptada para disparar flechas especiais.",
-      special: "Utiliza munição de flechas não básicas."
+      special: "Dispara Non-Basic Arrows."
     },
     {
       id: "red-exotic-flamethrower",
       name: "Flamethrower",
-      type: "Lança-chamas exótico",
-      category: "exoticas",
-      skill: "Heavy Weapons",
-      damage: "Conforme cartucho incendiário",
-      magazine: "Conforme escopeta-base",
-      rof: 1,
-      hands: "2",
-      concealable: "Não",
-      ammo: "Cartuchos incendiários",
+      weaponType: "Escopeta exótica",
+      baseId: "red-shotgun",
+      description: "Arma que dispara cartuchos incendiários.",
       price: "500 eb",
-      description: "Arma baseada em uma escopeta, adaptada para disparar munição incendiária.",
       special: "Utiliza a perícia Heavy Weapons."
     },
     {
       id: "red-exotic-mono-three",
       name: "Kendachi Mono-Three",
-      type: "Arma corpo a corpo muito pesada",
-      category: "exoticas",
-      skill: "Melee Weapon",
-      damage: "4d6",
-      magazine: "Não aplicável",
-      rof: 1,
-      hands: "2",
-      concealable: "Não",
-      price: "5.000 eb",
+      weaponType: "Arma corpo a corpo muito pesada",
+      baseId: "red-very-heavy-melee",
       description: "Arma de lâmina monomolecular de duas mãos.",
-      special: "Ignora armaduras abaixo de SP 11."
+      price: "5.000 eb",
+      special: "Ignora armaduras com SP inferior a 11."
     },
     {
       id: "red-exotic-malorian",
       name: "Malorian Arms 3516",
-      type: "Pistola muito pesada exótica",
-      category: "exoticas",
-      skill: "Handgun",
-      damage: "5d6",
-      magazine: "8 (VH Pistol)",
-      rof: 1,
-      hands: "1",
-      concealable: "Não",
-      ammo: "Pistola muito pesada",
-      price: "10.000 eb",
+      weaponType: "Pistola muito pesada exótica",
+      baseId: "red-very-heavy-pistol",
       description: "Pistola lendária associada a Johnny Silverhand.",
-      special: "Qualidade Excelente. Dano de 5d6."
+      damage: "5d6",
+      price: "10.000 eb",
+      quality: "Excellent",
+      special: "Excelente qualidade e dano de 5d6."
     },
     {
       id: "red-exotic-microwaver",
       name: "Microwaver",
-      type: "Pistola muito pesada exótica",
-      category: "exoticas",
-      skill: "Handgun",
-      damage: "Conforme regra especial",
-      magazine: "Conforme pistola-base",
-      rof: 1,
-      hands: "1",
-      concealable: "Não",
+      weaponType: "Pistola muito pesada exótica",
+      baseId: "red-very-heavy-pistol",
+      description: "Pistola especializada em energia de micro-ondas.",
       price: "500 eb",
-      description: "Arma especializada em emitir energia de micro-ondas.",
       special: "Pode desligar cyberware e eletrônicos carregados."
     },
     {
       id: "red-exotic-cowboy",
       name: 'Militech "Cowboy" U-56',
-      type: "Lança-granadas exótico",
-      category: "exoticas",
-      skill: "Heavy Weapons",
-      damage: "6d6",
-      magazine: "Conforme lança-granadas",
-      rof: 2,
-      hands: "2",
-      concealable: "Não",
-      ammo: "Granadas",
+      weaponType: "Lança-granadas exótico",
+      baseId: "red-grenade-launcher",
+      description: "Lança-granadas especializado.",
       price: "5.000 eb",
-      description: "Lança-granadas especializado da Militech.",
       special: "ROF 2. Requer BODY 11 ou superior."
     },
     {
       id: "red-exotic-railgun",
       name: "Rhinemetall EMG-86 Railgun",
-      type: "Rifle de assalto exótico",
-      category: "exoticas",
-      skill: "Heavy Weapons",
-      damage: "5d6",
-      magazine: "Conforme rifle-base",
-      rof: 1,
-      hands: "2",
-      concealable: "Não",
-      ammo: "Rifle",
+      weaponType: "Rifle de assalto exótico",
+      baseId: "red-assault-rifle",
+      description: "Rifle de assalto eletromagnético.",
       price: "5.000 eb",
-      description: "Railgun de alta potência.",
-      special: "Ignora armaduras abaixo de SP 11. Requer BODY 11 ou superior."
+      skill: "Heavy Weapons",
+      special: "Ignora armaduras com SP inferior a 11. Requer BODY 11 ou superior."
     },
     {
       id: "red-exotic-shrieker",
       name: "Shrieker",
-      type: "Pistola muito pesada exótica",
-      category: "exoticas",
-      skill: "Handgun",
-      damage: "Conforme regra especial",
-      magazine: "Conforme pistola-base",
-      rof: 1,
-      hands: "1",
-      concealable: "Não",
+      weaponType: "Pistola muito pesada exótica",
+      baseId: "red-very-heavy-pistol",
+      description: "Pistola exótica de efeito sonoro.",
       price: "500 eb",
-      description: "Pistola exótica que utiliza ondas sonoras.",
       special: "Pode causar a Ferida Crítica Damaged Ear."
     },
     {
       id: "red-exotic-stun-baton",
       name: "Stun Baton",
-      type: "Arma corpo a corpo média",
-      category: "exoticas",
-      skill: "Melee Weapon",
-      damage: "2d6",
-      magazine: "Não aplicável",
-      rof: 2,
-      hands: "Conforme modelo",
-      concealable: "Não",
+      weaponType: "Arma corpo a corpo média",
+      baseId: "red-medium-melee",
+      description: "Bastão de atordoamento menos letal.",
       price: "100 eb",
-      description: "Bastão elétrico de menor potencial letal.",
       special: "Arma menos letal."
     },
     {
       id: "red-exotic-stun-gun",
       name: "Stun Gun",
-      type: "Pistola pesada exótica",
-      category: "exoticas",
-      skill: "Handgun",
-      damage: "Conforme regra especial",
-      magazine: "Conforme pistola-base",
-      rof: 2,
-      hands: "1",
-      concealable: "Sim",
-      price: "100 eb",
+      weaponType: "Pistola pesada exótica",
+      baseId: "red-heavy-pistol",
       description: "Pistola especializada em incapacitar alvos.",
+      price: "100 eb",
       special: "Arma menos letal."
     },
     {
       id: "red-exotic-helix",
       name: "Tsunami Arms Helix",
-      type: "Rifle de assalto exótico",
-      category: "exoticas",
-      skill: "Shoulder Arms",
-      damage: "5d6",
-      magazine: "25 (Rifle)",
-      rof: 1,
-      hands: "2",
-      concealable: "Não",
-      ammo: "Rifle",
-      price: "5.000 eb",
+      weaponType: "Rifle de assalto exótico",
+      baseId: "red-assault-rifle",
       description: "Rifle de assalto especializado em fogo automático.",
+      price: "5.000 eb",
       special: "Só dispara em modo Autofire, com multiplicador superior ao rifle de assalto padrão. Requer BODY 11 ou superior."
     }
-  ].map(weapon);
-
-  // ==========================================
-  // CATÁLOGO COMPLETO
-  // ==========================================
-
-  const weapons = [
-    ...rangedWeapons,
-    ...meleeWeapons,
-    ...brandWeapons,
-    ...exoticWeapons
   ];
 
-  // ==========================================
-  // FILTRO EXTRA: ARCOS E BESTAS
-  // ==========================================
+  exoticWeapons.forEach(item => {
+    const base = item.baseId
+      ? [...rangedWeapons, ...meleeWeapons].find(
+          weapon => weapon.id === item.baseId
+        )
+      : {};
 
-  const categoryContainer = document.querySelector("#category-filters");
+    const { baseId, ...data } = item;
 
-  if (
-    categoryContainer &&
-    !categoryContainer.querySelector('[data-category="arcos"]')
-  ) {
-    const bowButton = document.createElement("button");
-    bowButton.type = "button";
-    bowButton.className = "arsenal-filter";
-    bowButton.dataset.category = "arcos";
-    bowButton.textContent = "ARCOS E BESTAS";
-
-    categoryContainer.appendChild(bowButton);
-  }
-
-  // Atualiza a lista após criar o filtro extra
-  const allCategoryFilters = document.querySelectorAll(
-    "#category-filters .arsenal-filter"
-  );
+    addWeapon({
+      ...base,
+      ...data,
+      category: "exoticas",
+      source: "Livro básico - Armas exóticas"
+    });
+  });
 
   // ==========================================
-  // FICHA INDIVIDUAL DA ARMA
+  // MODAL - FICHA COMPLETA
   // ==========================================
 
   const modalStyle = document.createElement("style");
@@ -826,7 +627,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     .weapon-modal-content h2 {
       color: #ed2929;
-      margin: 12px 0;
+      margin: 14px 0;
     }
 
     .weapon-modal-content p {
@@ -887,16 +688,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const modal = document.createElement("div");
   modal.className = "weapon-modal";
-  modal.id = "weapon-modal";
 
   const modalContent = document.createElement("div");
   modalContent.className = "weapon-modal-content";
 
   const closeButton = document.createElement("button");
   closeButton.className = "weapon-modal-close";
-  closeButton.type = "button";
   closeButton.textContent = "×";
-  closeButton.setAttribute("aria-label", "Fechar ficha");
+  closeButton.type = "button";
 
   const modalSystem = document.createElement("span");
   modalSystem.className = "weapon-system";
@@ -904,6 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const modalTitle = document.createElement("h2");
   const modalDescription = document.createElement("p");
+
   const modalGrid = document.createElement("div");
   modalGrid.className = "weapon-modal-grid";
 
@@ -918,54 +718,55 @@ document.addEventListener("DOMContentLoaded", () => {
   modal.appendChild(modalContent);
   document.body.appendChild(modal);
 
-  function closeWeaponModal() {
+  function closeModal() {
     modal.classList.remove("open");
   }
 
-  closeButton.addEventListener("click", closeWeaponModal);
+  closeButton.addEventListener("click", closeModal);
 
   modal.addEventListener("click", event => {
-    if (event.target === modal) closeWeaponModal();
+    if (event.target === modal) closeModal();
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeWeaponModal();
+    if (event.key === "Escape") closeModal();
   });
 
-  function openWeaponModal(id) {
-    const selectedWeapon = weapons.find(item => item.id === id);
-    if (!selectedWeapon) return;
+  function openWeapon(id) {
+    const item = weapons.find(weapon => weapon.id === id);
+    if (!item) return;
 
-    modalTitle.textContent = selectedWeapon.name;
-    modalDescription.textContent = selectedWeapon.description;
+    modalTitle.textContent = item.name;
+    modalDescription.textContent = item.description || "";
     modalGrid.replaceChildren();
 
-    const stats = [
-      ["Categoria", selectedWeapon.weaponType],
-      ["Perícia", selectedWeapon.skill],
-      ["Dano", selectedWeapon.damage],
-      ["Cadência de tiro (ROF)", selectedWeapon.rof],
-      ["Carregador", selectedWeapon.magazine],
-      ["Mãos necessárias", selectedWeapon.hands],
-      ["Ocultável", selectedWeapon.concealable],
-      ["Munição", selectedWeapon.ammo],
-      ["Preço", selectedWeapon.price],
-      ["Qualidade", selectedWeapon.quality],
-      ["Características especiais", selectedWeapon.special],
-      ["Fonte", selectedWeapon.source]
+    const details = [
+      ["Sistema", "Cyberpunk RED"],
+      ["Categoria", item.weaponType],
+      ["Perícia", item.skill],
+      ["Dano", item.damage],
+      ["Cadência de tiro", item.rof],
+      ["Carregador", item.magazine],
+      ["Mãos necessárias", item.hands],
+      ["Ocultável", item.concealable],
+      ["Munição", item.ammo],
+      ["Preço", item.price],
+      ["Qualidade", item.quality],
+      ["Características especiais", item.special],
+      ["Fonte", item.source]
     ];
 
-    stats.forEach(([label, value]) => {
+    details.forEach(([label, value]) => {
       const stat = document.createElement("div");
       stat.className = "weapon-modal-stat";
 
-      const name = document.createElement("span");
-      name.textContent = label;
+      const title = document.createElement("span");
+      title.textContent = label;
 
       const content = document.createElement("strong");
-      content.textContent = value || "Não informado";
+      content.textContent = value ?? "Não informado";
 
-      stat.append(name, content);
+      stat.append(title, content);
       modalGrid.appendChild(stat);
     });
 
@@ -973,7 +774,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // EXIBIÇÃO DO CATÁLOGO
+  // RENDERIZAÇÃO
   // ==========================================
 
   function renderWeapons() {
@@ -984,15 +785,16 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
 
     const filteredWeapons = weapons.filter(item => {
-      const searchableText = [
+      const searchable = [
         item.name,
         item.weaponType,
         item.description,
         item.skill,
-        item.quality
+        item.quality,
+        item.special
       ].join(" ").toLowerCase();
 
-      const matchesSearch = searchableText.includes(searchTerm);
+      const matchesSearch = searchable.includes(searchTerm);
 
       const matchesSystem =
         selectedSystem === "todos" ||
@@ -1008,17 +810,22 @@ document.addEventListener("DOMContentLoaded", () => {
     weaponCount.textContent =
       `${filteredWeapons.length} ARMAS ENCONTRADAS`;
 
+    weaponGrid.replaceChildren();
+
     if (filteredWeapons.length === 0) {
-      weaponGrid.innerHTML = `
-        <div class="arsenal-empty">
-          <p>NENHUM ARMAMENTO ENCONTRADO.</p>
-          <p>AJUSTE OS FILTROS OU A PESQUISA.</p>
-        </div>
-      `;
+      const empty = document.createElement("div");
+      empty.className = "arsenal-empty";
+
+      const first = document.createElement("p");
+      first.textContent = "NENHUM ARMAMENTO ENCONTRADO.";
+
+      const second = document.createElement("p");
+      second.textContent = "AJUSTE OS FILTROS OU A PESQUISA.";
+
+      empty.append(first, second);
+      weaponGrid.appendChild(empty);
       return;
     }
-
-    weaponGrid.innerHTML = "";
 
     filteredWeapons.forEach(item => {
       const card = document.createElement("article");
@@ -1049,7 +856,7 @@ document.addEventListener("DOMContentLoaded", () => {
         statLabel.textContent = label;
 
         const statValue = document.createElement("strong");
-        statValue.textContent = value;
+        statValue.textContent = value ?? "Não informado";
 
         stat.append(statLabel, statValue);
         stats.appendChild(stat);
@@ -1060,9 +867,7 @@ document.addEventListener("DOMContentLoaded", () => {
       button.type = "button";
       button.textContent = "CONSULTAR REGISTRO";
 
-      button.addEventListener("click", () => {
-        openWeaponModal(item.id);
-      });
+      button.addEventListener("click", () => openWeapon(item.id));
 
       card.append(system, title, description, stats, button);
       weaponGrid.appendChild(card);
@@ -1070,16 +875,12 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==========================================
-  // PESQUISA
+  // PESQUISA E FILTROS
   // ==========================================
 
   if (searchInput) {
     searchInput.addEventListener("input", renderWeapons);
   }
-
-  // ==========================================
-  // FILTRO POR SISTEMA
-  // ==========================================
 
   systemFilters.forEach(button => {
     button.addEventListener("click", () => {
@@ -1093,21 +894,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ==========================================
-  // FILTRO POR CATEGORIA
-  // ==========================================
-
-  allCategoryFilters.forEach(button => {
-    button.addEventListener("click", () => {
-      selectedCategory = button.dataset.category;
-
-      allCategoryFilters.forEach(filter => {
-        filter.classList.toggle("active", filter === button);
-      });
-
-      renderWeapons();
-    });
-  });
+  updateCategoryButtons();
 
   // ==========================================
   // INICIALIZAÇÃO
@@ -1116,7 +903,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderWeapons();
   navigateTo("dashboard");
 
-  console.log(
-    `ARSENAL RED carregado: ${weapons.length} registros.`
-  );
+  console.log(`ARSENAL RED: ${weapons.length} registros carregados.`);
 });
