@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   console.log("RED CORPORATION inicializada.");
 
@@ -53,13 +54,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =================================
-  // ARSENAL - PESQUISA E FILTROS
+  // ARSENAL - CONFIGURAÇÃO
   // =================================
 
   const searchInput = document.querySelector("#weapon-search");
+
   const systemFilters = document.querySelectorAll(
     "#system-filters .arsenal-filter"
   );
+
   const categoryFilters = document.querySelectorAll(
     "#category-filters .arsenal-filter"
   );
@@ -70,8 +73,58 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedSystem = "todos";
   let selectedCategory = "todas";
 
-  // O catálogo será preenchido posteriormente.
-  const weapons = [];
+  // =================================
+  // BANCO DE ARMAS
+  // =================================
+
+  const weapons = [
+
+    /*
+      MODELO DE CADASTRO DE ARMAS
+
+      {
+        id: "red-001",
+        name: "Nome da arma",
+        system: "red",
+
+        category: "pistolas",
+        weaponType: "Pistola",
+
+        description: "Descrição original da arma.",
+
+        damage: "Dano",
+        rof: "Cadência de tiro",
+        hands: "Mãos necessárias",
+        concealable: "Ocultabilidade",
+        ammo: "Tipo de munição",
+        magazine: "Capacidade",
+
+        price: "Preço",
+
+        source: "Livro básico de Cyberpunk RED"
+      }
+
+      CATEGORIAS PERMITIDAS:
+
+      pistolas
+      submetralhadoras
+      rifles
+      escopetas
+      pesadas
+      corpo-a-corpo
+      exoticas
+
+      SISTEMAS:
+
+      red
+      2077
+    */
+
+  ];
+
+  // =================================
+  // EXIBIÇÃO DAS ARMAS
+  // =================================
 
   function renderWeapons() {
     if (!weaponGrid || !weaponCount) return;
@@ -81,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : "";
 
     const filteredWeapons = weapons.filter((weapon) => {
+
       const matchesName = weapon.name
         .toLowerCase()
         .includes(searchTerm);
@@ -106,46 +160,70 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>O BANCO DE DADOS AGUARDA NOVOS REGISTROS.</p>
         </div>
       `;
+
       return;
     }
 
     weaponGrid.innerHTML = filteredWeapons.map((weapon) => `
       <article class="weapon-card">
+
         <span class="weapon-system">
-          ${weapon.system === "red" ? "CYBERPUNK RED" : "CYBERPUNK 2077"}
+          ${weapon.system === "red"
+            ? "CYBERPUNK RED"
+            : "CYBERPUNK 2077"}
         </span>
 
         <h4>${weapon.name}</h4>
 
-        <p>${weapon.description}</p>
+        <p>${weapon.description || "Registro sem descrição."}</p>
 
         <div class="weapon-stats">
+
           <div class="weapon-stat">
             <span>Categoria</span>
-            <strong>${weapon.category}</strong>
+            <strong>${weapon.weaponType || weapon.category}</strong>
+          </div>
+
+          <div class="weapon-stat">
+            <span>Dano</span>
+            <strong>${weapon.damage || "Não informado"}</strong>
           </div>
 
           <div class="weapon-stat">
             <span>Preço</span>
             <strong>${weapon.price || "Não informado"}</strong>
           </div>
+
         </div>
 
-        <button class="weapon-details" type="button">
+        <button
+          class="weapon-details"
+          type="button"
+          data-weapon-id="${weapon.id}"
+        >
           CONSULTAR REGISTRO
         </button>
+
       </article>
     `).join("");
   }
 
-  // Pesquisa por nome
+  // =================================
+  // PESQUISA
+  // =================================
+
   if (searchInput) {
     searchInput.addEventListener("input", renderWeapons);
   }
 
-  // Filtro por sistema
+  // =================================
+  // FILTRO POR SISTEMA
+  // =================================
+
   systemFilters.forEach((button) => {
+
     button.addEventListener("click", () => {
+
       selectedSystem = button.dataset.system;
 
       systemFilters.forEach((filter) => {
@@ -154,11 +232,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       renderWeapons();
     });
+
   });
 
-  // Filtro por categoria
+  // =================================
+  // FILTRO POR CATEGORIA
+  // =================================
+
   categoryFilters.forEach((button) => {
+
     button.addEventListener("click", () => {
+
       selectedCategory = button.dataset.category;
 
       categoryFilters.forEach((filter) => {
@@ -167,13 +251,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       renderWeapons();
     });
+
   });
+
+  // =================================
+  // INICIALIZAÇÃO DO ARSENAL
+  // =================================
 
   renderWeapons();
 
   // =================================
-  // INICIALIZAÇÃO
+  // INICIALIZAÇÃO DO SITE
   // =================================
 
   navigateTo("dashboard");
+
 });
