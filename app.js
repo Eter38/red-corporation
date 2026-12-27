@@ -75,50 +75,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // =================================
   // BANCO DE ARMAS
+  // CYBERPUNK RED
   // =================================
 
   const weapons = [
 
-    /*
-      MODELO DE CADASTRO DE ARMAS
+    {
+      id: "red-pistol-001",
+      name: "Pistola Média",
+      system: "red",
+      category: "pistolas",
+      weaponType: "Pistola média",
+      description: "Arma de fogo compacta, equilibrada entre capacidade de munição e poder de parada.",
+      skill: "Handgun",
+      damage: "2d6",
+      rof: 2,
+      hands: 1,
+      concealable: "Sim",
+      magazine: "12 (M Pistol)",
+      ammo: "Munição básica",
+      price: "50 eb",
+      source: "Livro básico de Cyberpunk RED"
+    },
 
-      {
-        id: "red-001",
-        name: "Nome da arma",
-        system: "red",
+    {
+      id: "red-pistol-002",
+      name: "Pistola Pesada",
+      system: "red",
+      category: "pistolas",
+      weaponType: "Pistola pesada",
+      description: "Pistola de maior impacto, capaz de causar mais dano por disparo.",
+      skill: "Handgun",
+      damage: "3d6",
+      rof: 2,
+      hands: 1,
+      concealable: "Sim",
+      magazine: "8 (H Pistol)",
+      ammo: "Munição básica",
+      price: "100 eb",
+      source: "Livro básico de Cyberpunk RED"
+    },
 
-        category: "pistolas",
-        weaponType: "Pistola",
-
-        description: "Descrição original da arma.",
-
-        damage: "Dano",
-        rof: "Cadência de tiro",
-        hands: "Mãos necessárias",
-        concealable: "Ocultabilidade",
-        ammo: "Tipo de munição",
-        magazine: "Capacidade",
-
-        price: "Preço",
-
-        source: "Livro básico de Cyberpunk RED"
-      }
-
-      CATEGORIAS PERMITIDAS:
-
-      pistolas
-      submetralhadoras
-      rifles
-      escopetas
-      pesadas
-      corpo-a-corpo
-      exoticas
-
-      SISTEMAS:
-
-      red
-      2077
-    */
+    {
+      id: "red-pistol-003",
+      name: "Pistola Muito Pesada",
+      system: "red",
+      category: "pistolas",
+      weaponType: "Pistola muito pesada",
+      description: "Pistola de alto poder de impacto, com menor cadência de tiro e maior dificuldade de ocultação.",
+      skill: "Handgun",
+      damage: "4d6",
+      rof: 1,
+      hands: 1,
+      concealable: "Não",
+      magazine: "8 (VH Pistol)",
+      ammo: "Munição básica",
+      price: "100 eb",
+      source: "Livro básico de Cyberpunk RED"
+    }
 
   ];
 
