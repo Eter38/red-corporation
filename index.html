@@ -25,14 +25,14 @@
       <div class="menu-label">MENU PRINCIPAL</div>
 
       <nav>
-        <a class="nav-item active" href="#">◈ Dashboard</a>
-        <a class="nav-item" href="#">♙ Personagens</a>
-        <a class="nav-item" href="#">▤ Campanhas</a>
-        <a class="nav-item" href="#">▦ Biblioteca</a>
-        <a class="nav-item" href="#">⚔ Arsenal</a>
-        <a class="nav-item" href="#">◉ Cyberware</a>
-        <a class="nav-item" href="#">◆ Veículos</a>
-        <a class="nav-item" href="#">⚄ Dados</a>
+        <a class="nav-item active" href="#" data-page="dashboard">◈ Dashboard</a>
+        <a class="nav-item" href="#" data-page="personagens">♙ Personagens</a>
+        <a class="nav-item" href="#" data-page="campanhas">▤ Campanhas</a>
+        <a class="nav-item" href="#" data-page="biblioteca">▦ Biblioteca</a>
+        <a class="nav-item" href="#" data-page="arsenal">⚔ Arsenal</a>
+        <a class="nav-item" href="#" data-page="cyberware">◉ Cyberware</a>
+        <a class="nav-item" href="#" data-page="veiculos">◆ Veículos</a>
+        <a class="nav-item" href="#" data-page="dados">⚄ Dados</a>
       </nav>
 
       <div class="sidebar-bottom">
@@ -48,9 +48,10 @@
 
       <header class="topbar">
         <div>
-          <div class="breadcrumb">NIGHT CITY / <span>DASHBOARD</span></div>
-          <h2>Central de operações</h2>
+          <div class="breadcrumb">NIGHT CITY / <span id="breadcrumb-page">DASHBOARD</span></div>
+          <h2 id="page-title">Central de operações</h2>
         </div>
+
         <div class="user-area">
           <div class="user-avatar">?</div>
           <div>
@@ -60,60 +61,116 @@
         </div>
       </header>
 
-      <section class="welcome">
-        <div class="welcome-content">
-          <span class="eyebrow">WELCOME TO NIGHT CITY</span>
-          <h2>O futuro pertence<br>àqueles que <span>ousam.</span></h2>
-          <p>Sua central de operações para Cyberpunk RED.</p>
-          <button class="primary-button">
-            ACESSAR CAMPANHAS →
-          </button>
-        </div>
-        <div class="welcome-decoration">2077</div>
+      <!-- DASHBOARD -->
+      <section class="page-view" id="page-dashboard">
+
+        <section class="welcome">
+          <div class="welcome-content">
+            <span class="eyebrow">WELCOME TO NIGHT CITY</span>
+            <h2>O futuro pertence<br>àqueles que <span>ousam.</span></h2>
+            <p>Sua central de operações para Cyberpunk RED.</p>
+            <button class="primary-button" data-page="campanhas">
+              ACESSAR CAMPANHAS →
+            </button>
+          </div>
+          <div class="welcome-decoration">2077</div>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">SEU ESPAÇO</span>
+              <h3>Central de acesso</h3>
+            </div>
+            <span class="section-tag">01 / 04</span>
+          </div>
+
+          <div class="cards">
+
+            <article class="feature-card" data-page="personagens">
+              <div class="card-icon">♙</div>
+              <span class="card-number">01</span>
+              <h4>PERSONAGENS</h4>
+              <p>Crie e gerencie suas fichas de personagem.</p>
+              <span class="card-link">ACESSAR →</span>
+            </article>
+
+            <article class="feature-card" data-page="campanhas">
+              <div class="card-icon">▤</div>
+              <span class="card-number">02</span>
+              <h4>CAMPANHAS</h4>
+              <p>Organize suas aventuras e grupos.</p>
+              <span class="card-link">ACESSAR →</span>
+            </article>
+
+            <article class="feature-card" data-page="dados">
+              <div class="card-icon">⚄</div>
+              <span class="card-number">03</span>
+              <h4>ROLAGEM DE DADOS</h4>
+              <p>Prepare seus testes e jogadas.</p>
+              <span class="card-link">ACESSAR →</span>
+            </article>
+
+            <article class="feature-card" data-page="biblioteca">
+              <div class="card-icon">▦</div>
+              <span class="card-number">04</span>
+              <h4>BIBLIOTECA</h4>
+              <p>Consulte regras, equipamentos e informações.</p>
+              <span class="card-link">ACESSAR →</span>
+            </article>
+
+          </div>
+        </section>
+
       </section>
 
-      <section class="section">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">SEU ESPAÇO</span>
-            <h3>Central de acesso</h3>
-          </div>
-          <span class="section-tag">01 / 04</span>
-        </div>
+      <!-- PERSONAGENS -->
+      <section class="page-view" id="page-personagens" hidden>
+        <span class="eyebrow">DATABASE / PERSONAGENS</span>
+        <h2>Personagens</h2>
+        <p>Central de criação e gerenciamento de personagens.</p>
+      </section>
 
-        <div class="cards">
-          <article class="feature-card">
-            <div class="card-icon">♙</div>
-            <span class="card-number">01</span>
-            <h4>PERSONAGENS</h4>
-            <p>Crie e gerencie suas fichas de personagem.</p>
-            <span class="card-link">ACESSAR →</span>
-          </article>
+      <!-- CAMPANHAS -->
+      <section class="page-view" id="page-campanhas" hidden>
+        <span class="eyebrow">DATABASE / CAMPANHAS</span>
+        <h2>Campanhas</h2>
+        <p>Organize suas aventuras, jogadores e missões.</p>
+      </section>
 
-          <article class="feature-card">
-            <div class="card-icon">▤</div>
-            <span class="card-number">02</span>
-            <h4>CAMPANHAS</h4>
-            <p>Organize suas aventuras e grupos.</p>
-            <span class="card-link">ACESSAR →</span>
-          </article>
+      <!-- BIBLIOTECA -->
+      <section class="page-view" id="page-biblioteca" hidden>
+        <span class="eyebrow">NIGHT CITY DATABASE / BIBLIOTECA</span>
+        <h2>Biblioteca</h2>
+        <p>Central de consulta de regras, equipamentos e informações de Cyberpunk RED.</p>
+      </section>
 
-          <article class="feature-card">
-            <div class="card-icon">⚄</div>
-            <span class="card-number">03</span>
-            <h4>ROLAGEM DE DADOS</h4>
-            <p>Prepare seus testes e jogadas.</p>
-            <span class="card-link">ACESSAR →</span>
-          </article>
+      <!-- ARSENAL -->
+      <section class="page-view" id="page-arsenal" hidden>
+        <span class="eyebrow">DATABASE / ARMAMENTOS</span>
+        <h2>Arsenal</h2>
+        <p>Catálogo de armas, munições e equipamentos de combate.</p>
+      </section>
 
-          <article class="feature-card">
-            <div class="card-icon">▦</div>
-            <span class="card-number">04</span>
-            <h4>BIBLIOTECA</h4>
-            <p>Consulte regras, equipamentos e informações.</p>
-            <span class="card-link">ACESSAR →</span>
-          </article>
-        </div>
+      <!-- CYBERWARE -->
+      <section class="page-view" id="page-cyberware" hidden>
+        <span class="eyebrow">DATABASE / CYBERWARE</span>
+        <h2>Cyberware</h2>
+        <p>Catálogo de implantes e modificações cibernéticas.</p>
+      </section>
+
+      <!-- VEÍCULOS -->
+      <section class="page-view" id="page-veiculos" hidden>
+        <span class="eyebrow">DATABASE / VEÍCULOS</span>
+        <h2>Veículos</h2>
+        <p>Catálogo de veículos disponíveis em Night City.</p>
+      </section>
+
+      <!-- DADOS -->
+      <section class="page-view" id="page-dados" hidden>
+        <span class="eyebrow">SYSTEM / DICE ROLLER</span>
+        <h2>Rolagem de dados</h2>
+        <p>Central de rolagens para suas sessões.</p>
       </section>
 
       <footer>
