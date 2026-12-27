@@ -53,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.querySelector("#weapon-search");
   const weaponGrid = document.querySelector("#weapon-grid");
   const weaponCount = document.querySelector("#weapon-count");
+  const categoryContainer = document.querySelector("#category-filters");
 
   const systemFilters = document.querySelectorAll(
     "#system-filters .arsenal-filter"
@@ -63,14 +64,13 @@ document.addEventListener("DOMContentLoaded", () => {
   let selectedCategory = "todas";
 
   // ==========================================
-  // CATEGORIAS
+  // CATEGORIAS EXTRAS
   // ==========================================
-
-  const categoryContainer = document.querySelector("#category-filters");
 
   const extraCategories = [
     ["arcos", "ARCOS E BESTAS"],
-    ["armas-cyberware", "ARMAS CIBERNÉTICAS"]
+    ["armas-cyberware", "ARMAS CIBERNÉTICAS"],
+    ["arremessaveis", "ARMAS ARREMESSÁVEIS"]
   ];
 
   if (categoryContainer) {
@@ -97,6 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
       system: "red",
       quality: "Padrão",
       special: "Nenhuma característica especial.",
+      availability: "Cyberpunk RED",
       ...data
     });
   }
@@ -347,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
   meleeWeapons.forEach(addWeapon);
 
   // ==========================================
-  // CYBERPUNK RED - FABRICANTES
+  // CYBERPUNK RED - FABRICANTES ORIGINAIS
   // ==========================================
 
   const brandExamples = [
@@ -402,6 +403,41 @@ document.addEventListener("DOMContentLoaded", () => {
       description: `Modelo comercial de ${base.weaponType}. Qualidade ${quality}.`,
       price: "Consultar preço conforme qualidade da arma.",
       source: "Livro básico - Exemplos de fabricantes"
+    });
+  });
+
+  // ==========================================
+  // CYBERPUNK RED - 10 MODELOS ADICIONAIS
+  // EXPANSÃO DO CATÁLOGO PARA 74 REGISTROS
+  // ==========================================
+
+  const additionalRedWeapons = [
+    ["Militech Guardian","red-heavy-pistol","Standard"],
+    ["Arasaka K-9","red-medium-pistol","Standard"],
+    ["Federated Arms Defender","red-heavy-pistol","Excellent"],
+    ["Sternmeyer Tactical","red-smg","Standard"],
+    ["Militech Sentinel","red-heavy-smg","Excellent"],
+    ["Arasaka Combat Shotgun","red-shotgun","Standard"],
+    ["Militech Pathfinder","red-assault-rifle","Excellent"],
+    ["Nomad Dustmaker","red-sniper-rifle","Standard"],
+    ["Towa Compact Launcher","red-grenade-launcher","Standard"],
+    ["Militech Siege","red-rocket-launcher","Excellent"]
+  ];
+
+  additionalRedWeapons.forEach((entry, index) => {
+    const [name, baseId, quality] = entry;
+    const base = rangedWeapons.find(item => item.id === baseId);
+    if (!base) return;
+
+    addWeapon({
+      ...base,
+      id: `red-expanded-${index + 1}`,
+      name,
+      quality,
+      description: `Modelo adicional de catálogo para campanhas de Cyberpunk RED. Qualidade ${quality}.`,
+      price: "A definir pelo mestre",
+      source: "Expansão personalizada RED CORPORATION",
+      availability: "Conteúdo personalizado"
     });
   });
 
@@ -561,7 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // CYBERPUNK 2077 - ESTIMATIVAS
+  // CYBERPUNK 2077 - REFERÊNCIAS
   // JOGO BASE - SEM PHANTOM LIBERTY
   // ==========================================
 
@@ -574,7 +610,8 @@ document.addEventListener("DOMContentLoaded", () => {
     escopetas: { dps: 230, price: 18000 },
     pesadas: { dps: 190, price: 30000 },
     "corpo-a-corpo": { dps: 75, price: 9000 },
-    "armas-cyberware": { dps: 100, price: 25000 }
+    "armas-cyberware": { dps: 100, price: 25000 },
+    arremessaveis: { dps: 100, price: 8000 }
   };
 
   function add2077(name, category, type, description, options = {}) {
@@ -593,24 +630,24 @@ document.addEventListener("DOMContentLoaded", () => {
       category,
       weaponType: type,
       skill: "Sistema de combate de Cyberpunk 2077",
-      damage: `${dps} DPS estimado (referência Tier 5++)`,
+      damage: `${dps} DPS estimado — referência de adaptação`,
       magazine: options.magazine || "Conforme variante",
       rof: options.rof || "Variável",
       hands: options.hands || "Conforme modelo",
       concealable: "Conforme modelo",
       ammo: options.ammo || "Conforme modelo",
-      price: `${price.toLocaleString("pt-BR")} €$ (estimado)`,
-      quality: options.iconic ? "Icônica" : "Padrão",
+      price: `${price.toLocaleString("pt-BR")} €$ estimados — ajustar pelo mestre`,
+      quality: "Básica",
       special: options.special || "Sem efeito exclusivo cadastrado.",
       description,
-      source: "Cyberpunk 2077 - Jogo base",
+      source: options.source || "Cyberpunk 2077 - Jogo base",
       iconic: Boolean(options.iconic),
       availability: options.availability || "Jogo base"
     });
   }
 
   // ==========================================
-  // ARMAS COMUNS - 2077
+  // CYBERPUNK 2077 - ARMAS COMUNS
   // ==========================================
 
   const common2077 = [
@@ -664,14 +701,17 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   common2077.forEach(([name, category, type, dps]) => {
-    add2077(name, category, type,
+    add2077(
+      name,
+      category,
+      type,
       `${type} disponível no arsenal de Night City.`,
       { dps }
     );
   });
 
   // ==========================================
-  // ARMAS CORPO A CORPO - 2077
+  // CYBERPUNK 2077 - ARMAS CORPO A CORPO
   // ==========================================
 
   [
@@ -693,13 +733,36 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Socket Wrench","Clava de uma mão"],
     ["Axe","Machado"]
   ].forEach(([name, type]) => {
-    add2077(name, "corpo-a-corpo", type,
+    add2077(
+      name,
+      "corpo-a-corpo",
+      type,
       `Arma corpo a corpo: ${type}.`
     );
   });
 
   // ==========================================
-  // CYBERWARE OFENSIVO - 2077
+  // CYBERPUNK 2077 - ARMAS ARREMESSÁVEIS
+  // ==========================================
+
+  [
+    ["Knife","Faca arremessável"],
+    ["Neurotoxin Knife","Faca química"],
+    ["Headhunter","Faca icônica arremessável"],
+    ["Blue Fang","Faca icônica arremessável"],
+    ["Claw","Machado arremessável"],
+    ["Tomahawk","Machado arremessável"]
+  ].forEach(([name, type]) => {
+    add2077(
+      name,
+      "arremessaveis",
+      type,
+      "Arma de arremesso. O funcionamento depende da variante e das regras da campanha."
+    );
+  });
+
+  // ==========================================
+  // CYBERPUNK 2077 - CYBERWARE OFENSIVO
   // ==========================================
 
   [
@@ -708,7 +771,10 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Monowire","Fio monomolecular",90],
     ["Projectile Launch System","Lançador de projéteis",100]
   ].forEach(([name, type, dps]) => {
-    add2077(name, "armas-cyberware", type,
+    add2077(
+      name,
+      "armas-cyberware",
+      type,
       "Cyberware ofensivo implantado no corpo do usuário.",
       {
         dps,
@@ -719,7 +785,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ==========================================
-  // ARMAS ICÔNICAS - 2077
+  // CYBERPUNK 2077 - ARMAS ICÔNICAS
   // ==========================================
 
   const iconic2077 = [
@@ -730,7 +796,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["BFC 9000","corpo-a-corpo","Clava de uma mão"],
     ["Black Unicorn","corpo-a-corpo","Katana"],
     ["Bloody Maria","escopetas","Escopeta de poder"],
-    ["Blue Fang","corpo-a-corpo","Faca"],
+    ["Blue Fang","arremessaveis","Faca arremessável"],
     ["Breakthrough","rifles","Rifle de precisão tecnológico"],
     ["Butcher's Cleaver","corpo-a-corpo","Faca"],
     ["Buzzsaw","submetralhadoras","SMG de poder"],
@@ -757,7 +823,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Sir John Phallustiff","corpo-a-corpo","Clava de uma mão"],
     ["Skippy","pistolas","Pistola inteligente"],
     ["Sovereign","escopetas","Escopeta de cano duplo"],
-    ["Stinger","corpo-a-corpo","Faca"],
+    ["Stinger","arremessaveis","Faca arremessável"],
     ["The Headsman","escopetas","Escopeta de poder"],
     ["Tinker Bell","corpo-a-corpo","Clava de uma mão"],
     ["Tsumetogi","corpo-a-corpo","Katana"],
@@ -767,14 +833,17 @@ document.addEventListener("DOMContentLoaded", () => {
     ["Kongou","pistolas","Pistola de poder"],
     ["La Chingona Dorada","pistolas","Pistola de poder"],
     ["Mox","escopetas","Escopeta de poder"],
-    ["Nehan","corpo-a-corpo","Faca"],
+    ["Nehan","arremessaveis","Faca arremessável"],
     ["O'Five","rifles","Rifle de precisão de poder"],
     ["Overwatch","rifles","Rifle de precisão de poder"],
     ["Plan B","pistolas","Pistola de poder"]
   ];
 
   iconic2077.forEach(([name, category, type]) => {
-    add2077(name, category, type,
+    add2077(
+      name,
+      category,
+      type,
       "Arma icônica de Cyberpunk 2077. Possui identidade e efeito especial próprios.",
       {
         iconic: true,
@@ -784,24 +853,32 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   });
 
-  // ARMAS PROMOCIONAIS
+  // ==========================================
+  // CYBERPUNK 2077 - PROMOCIONAIS
+  // ==========================================
 
   [
     ["Scorch","pistolas","Pistola tecnológica"],
     ["Sihil","corpo-a-corpo","Espada"]
   ].forEach(([name, category, type]) => {
-    add2077(name, category, type,
+    add2077(
+      name,
+      category,
+      type,
       "Arma promocional associada ao universo Cyberpunk.",
       {
         iconic: true,
         availability: "Promocional",
         price: (estimates2077[category]?.price || 10000) * 2,
-        special: "Arma promocional. Disponibilidade depende da recompensa ou distribuição."
+        special: "Arma promocional. Disponibilidade depende da recompensa ou distribuição.",
+        source: "Conteúdo promocional associado a Cyberpunk"
       }
     );
   });
 
-  // ADICIONAR ARMAS 2077 AO BANCO GERAL
+  // ==========================================
+  // ADICIONAR 2077 AO BANCO GERAL
+  // ==========================================
 
   weapons.push(...weapons2077);
 
@@ -974,6 +1051,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ["Munição", item.ammo],
       ["Preço", item.price],
       ["Qualidade", item.quality],
+      ["Icônica", item.iconic ? "Sim" : "Não"],
       ["Disponibilidade", item.availability],
       ["Características especiais", item.special],
       ["Fonte", item.source]
@@ -1018,7 +1096,9 @@ document.addEventListener("DOMContentLoaded", () => {
         item.skill,
         item.quality,
         item.special,
-        item.source
+        item.source,
+        item.category,
+        item.system
       ].join(" ").toLowerCase();
 
       const matchesSearch = searchable.includes(searchTerm);
@@ -1078,7 +1158,8 @@ document.addEventListener("DOMContentLoaded", () => {
       [
         ["Categoria", item.weaponType],
         ["Dano / DPS", item.damage],
-        ["Preço", item.price]
+        ["Preço", item.price],
+        ["Qualidade", item.quality]
       ].forEach(([label, value]) => {
         const stat = document.createElement("div");
         stat.className = "weapon-stat";
@@ -1093,6 +1174,15 @@ document.addEventListener("DOMContentLoaded", () => {
         stats.appendChild(stat);
       });
 
+      if (item.iconic) {
+        const iconicLabel = document.createElement("span");
+        iconicLabel.className = "weapon-system";
+        iconicLabel.textContent = "ARMA ICÔNICA";
+        card.append(system, iconicLabel, title, description, stats);
+      } else {
+        card.append(system, title, description, stats);
+      }
+
       const button = document.createElement("button");
       button.className = "weapon-details";
       button.type = "button";
@@ -1100,7 +1190,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       button.addEventListener("click", () => openWeapon(item.id));
 
-      card.append(system, title, description, stats, button);
+      card.appendChild(button);
       weaponGrid.appendChild(card);
     });
   }
@@ -1146,13 +1236,22 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCategoryButtons();
 
   // ==========================================
-  // INICIALIZAÇÃO
+  // INICIALIZAÇÃO E CONFERÊNCIA
   // ==========================================
 
   renderWeapons();
   navigateTo("dashboard");
 
-  console.log(`CYBERPUNK RED: ${weapons.length - weapons2077.length} registros.`);
-  console.log(`CYBERPUNK 2077: ${weapons2077.length} registros.`);
+  const redCount = weapons.filter(item => item.system === "red").length;
+  const count2077 = weapons.filter(item => item.system === "2077").length;
+
+  console.log(`CYBERPUNK RED: ${redCount} registros.`);
+  console.log(`CYBERPUNK 2077: ${count2077} registros.`);
   console.log(`ARSENAL TOTAL: ${weapons.length} registros.`);
+
+  if (redCount !== 74) {
+    console.error(
+      `ATENÇÃO: eram esperados 74 registros RED, mas foram encontrados ${redCount}.`
+    );
+  }
 });
