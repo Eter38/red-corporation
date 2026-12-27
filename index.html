@@ -237,62 +237,67 @@
         <h2>Arsenal de Night City</h2>
 
         <p>
-          Catálogo de armamentos, munições e acessórios disponíveis
-          para mercenários, edgerunners e habitantes de Night City.
+          Banco de dados de armamentos de Cyberpunk RED e Cyberpunk 2077.
+          Pesquise, filtre e consulte informações sobre cada arma.
         </p>
 
+        <div class="arsenal-toolbar">
+          <input
+            type="search"
+            id="weapon-search"
+            class="arsenal-search"
+            placeholder="Pesquisar arma pelo nome..."
+          >
+        </div>
+
         <div class="section">
+
           <div class="section-heading">
             <div>
-              <span class="eyebrow">ARSENAL / 001</span>
-              <h3>Central de armamentos</h3>
+              <span class="eyebrow">DATABASE / FILTROS</span>
+              <h3>Selecionar sistema</h3>
             </div>
-            <span class="section-tag">ACESSO AUTORIZADO</span>
+            <span class="section-tag">ARSENAL / 001</span>
           </div>
 
-          <div class="cards">
+          <div class="arsenal-filters" id="system-filters">
+            <button class="arsenal-filter active" data-system="todos">TODOS</button>
+            <button class="arsenal-filter" data-system="red">CYBERPUNK RED</button>
+            <button class="arsenal-filter" data-system="2077">CYBERPUNK 2077</button>
+          </div>
 
-            <article class="feature-card">
-              <div class="card-icon">▰</div>
-              <span class="card-number">01</span>
-              <h4>ARMAS DE FOGO</h4>
-              <p>Pistolas, revólveres, submetralhadoras e rifles.</p>
-              <span class="card-link">EM BREVE</span>
-            </article>
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">CLASSIFICAÇÃO</span>
+              <h3>Categoria de armamento</h3>
+            </div>
+          </div>
 
-            <article class="feature-card">
-              <div class="card-icon">⚔</div>
-              <span class="card-number">02</span>
-              <h4>ARMAS CORPO A CORPO</h4>
-              <p>Lâminas, armas contundentes e ferramentas de combate.</p>
-              <span class="card-link">EM BREVE</span>
-            </article>
+          <div class="arsenal-filters" id="category-filters">
+            <button class="arsenal-filter active" data-category="todas">TODAS</button>
+            <button class="arsenal-filter" data-category="pistolas">PISTOLAS E REVÓLVERES</button>
+            <button class="arsenal-filter" data-category="submetralhadoras">SUBMETRALHADORAS</button>
+            <button class="arsenal-filter" data-category="rifles">RIFLES E FUZIS</button>
+            <button class="arsenal-filter" data-category="escopetas">ESCOPETAS</button>
+            <button class="arsenal-filter" data-category="pesadas">ARMAS PESADAS</button>
+            <button class="arsenal-filter" data-category="corpo-a-corpo">CORPO A CORPO</button>
+            <button class="arsenal-filter" data-category="exoticas">EXÓTICAS</button>
+          </div>
 
-            <article class="feature-card">
-              <div class="card-icon">⌖</div>
-              <span class="card-number">03</span>
-              <h4>ARMAS PESADAS</h4>
-              <p>Armamentos de grande porte e alto poder de impacto.</p>
-              <span class="card-link">EM BREVE</span>
-            </article>
+          <div class="arsenal-results">
+            <span id="weapon-count">0 ARMAS ENCONTRADAS</span>
+            <span>RED CORPORATION DATABASE</span>
+          </div>
 
-            <article class="feature-card">
-              <div class="card-icon">▧</div>
-              <span class="card-number">04</span>
-              <h4>MUNIÇÕES</h4>
-              <p>Tipos de munição e informações de utilização.</p>
-              <span class="card-link">EM BREVE</span>
-            </article>
+          <div class="arsenal-grid" id="weapon-grid">
 
-            <article class="feature-card">
-              <div class="card-icon">⚙</div>
-              <span class="card-number">05</span>
-              <h4>ACESSÓRIOS</h4>
-              <p>Modificações, acessórios e melhorias para armamentos.</p>
-              <span class="card-link">EM BREVE</span>
-            </article>
+            <div class="arsenal-empty">
+              <p>NENHUM ARMAMENTO CADASTRADO.</p>
+              <p>AGUARDANDO IMPORTAÇÃO DO BANCO DE DADOS.</p>
+            </div>
 
           </div>
+
         </div>
 
       </section>
