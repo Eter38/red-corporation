@@ -500,3 +500,58 @@ footer {
     animation-duration: .01ms !important;
   }
 }
+
+/* =================================
+   PAGINAS INTERNAS
+================================= */
+
+.page-view {
+  animation: pageEntrance 0.35s ease;
+}
+
+.page-view[hidden] {
+  display: none;
+}
+
+.page-view > .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.page-view > h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.page-view > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+@keyframes pageEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .page-view > h2 {
+    font-size: 32px;
+  }
+
+  .page-view > p {
+    font-size: 12px;
+  }
+}
