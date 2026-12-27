@@ -1376,3 +1376,447 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   RED CORPORATION — CORREÇÃO DE COMPATIBILIDADE DO HTML
+   ========================================================= */
+
+/* ÁREA PRINCIPAL */
+.main-content {
+  display: block;
+  width: calc(100% - var(--sidebar-width));
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  padding: 0 34px 30px;
+  position: relative;
+  z-index: 1;
+}
+
+/* IDENTIDADE DA SIDEBAR */
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 27px;
+  font-weight: 800;
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%);
+  box-shadow: 0 0 20px var(--red-glow);
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text h1 {
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 19px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.brand-text span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-footer span,
+.sidebar-footer strong,
+.sidebar-footer small {
+  display: block;
+}
+
+.sidebar-footer span {
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sidebar-footer strong {
+  margin-top: 4px;
+  color: var(--red);
+  font-size: 10px;
+}
+
+.sidebar-footer small {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* DASHBOARD */
+.dashboard-hero {
+  min-height: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 38px 42px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(8,9,10,.98), rgba(8,9,10,.72)),
+    linear-gradient(135deg, #401313, #151515 60%, #30260b);
+  border: 1px solid var(--border-red);
+  border-radius: 7px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+
+.hero-tag {
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dashboard-hero h1 {
+  margin-top: 15px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 800;
+  line-height: .95;
+}
+
+.dashboard-hero h1 span {
+  color: var(--red);
+}
+
+.dashboard-hero p {
+  max-width: 480px;
+  margin-top: 18px;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.hero-decoration {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-circle {
+  width: 230px;
+  height: 230px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(237,41,41,.25);
+  border-radius: 50%;
+  color: rgba(237,41,41,.18);
+  font-family: var(--font-title);
+  font-size: 100px;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 18px rgba(237,41,41,.035),
+    0 0 0 38px rgba(237,41,41,.025);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 16px;
+}
+
+.section-heading span {
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h3 {
+  margin-top: 5px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 24px;
+}
+
+/* CARDS DO DASHBOARD */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.feature-card {
+  min-width: 0;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px;
+  background: linear-gradient(145deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.feature-card[data-page] {
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  border-color: var(--red);
+  background: var(--panel-hover);
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  background: rgba(237,41,41,.10);
+  border: 1px solid var(--border-red);
+  border-radius: 5px;
+  color: var(--red);
+  font-size: 19px;
+}
+
+.feature-card > span {
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.feature-card h3 {
+  margin-top: 8px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 19px;
+}
+
+.feature-card p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.feature-card strong {
+  margin-top: auto;
+  padding-top: 15px;
+  color: var(--red);
+  font-family: var(--font-title);
+  font-size: 11px;
+}
+
+/* INTRODUÇÃO DAS PÁGINAS */
+.page-intro {
+  margin-bottom: 25px;
+}
+
+.page-intro > span {
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.page-intro h2 {
+  margin-top: 7px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.page-intro p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ARSENAL */
+#weapon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  width: 100%;
+}
+
+.weapon-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 17px;
+  background: linear-gradient(145deg, #191b1e, #101113);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.weapon-card:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.weapon-card h4 {
+  margin-top: 10px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 20px;
+}
+
+.weapon-card p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.weapon-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.weapon-stat {
+  min-width: 0;
+  padding: 8px;
+  background: rgba(255,255,255,.035);
+}
+
+.weapon-stat span,
+.weapon-stat strong {
+  display: block;
+}
+
+.weapon-stat span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.weapon-stat strong {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.weapon-details {
+  margin-top: 14px;
+  padding: 9px;
+  background: rgba(237,41,41,.08);
+  border: 1px solid var(--border-red);
+  border-radius: 4px;
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.weapon-details:hover {
+  background: var(--red);
+}
+
+.arsenal-empty {
+  grid-column: 1 / -1;
+  padding: 35px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+}
+
+/* RODAPÉ */
+.main-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 35px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1000px) {
+  #weapon-grid,
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-circle {
+    width: 170px;
+    height: 170px;
+    font-size: 75px;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 16px 25px;
+  }
+
+  .sidebar {
+    width: 210px;
+    transform: translateX(-100%);
+  }
+
+  .dashboard-hero {
+    min-height: 260px;
+    padding: 25px;
+  }
+
+  .hero-decoration {
+    right: -70px;
+    opacity: .35;
+  }
+
+  .dashboard-grid,
+  #weapon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-view,
+  .feature-card,
+  .weapon-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
