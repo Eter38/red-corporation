@@ -551,6 +551,192 @@ footer {
     font-size: 32px;
   }
 
+/* =================================
+   RED CORPORATION - ARSENAL
+================================= */
+
+.arsenal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+  margin-bottom: 25px;
+}
+
+.arsenal-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 15px 18px;
+  background: #111;
+  border: 1px solid var(--border);
+  color: white;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.arsenal-search:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 15px #ed292922;
+}
+
+.arsenal-search::placeholder {
+  color: #666;
+}
+
+.arsenal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.arsenal-filter {
+  padding: 11px 16px;
+  background: #111;
+  border: 1px solid var(--border);
+  color: #999;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.arsenal-filter:hover,
+.arsenal-filter.active {
+  background: #291111;
+  border-color: var(--red);
+  color: white;
+}
+
+.arsenal-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.arsenal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.weapon-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  transition: .25s;
+}
+
+.weapon-card:hover {
+  border-color: var(--red-dark);
+  transform: translateY(-3px);
+  background: var(--panel-hover);
+}
+
+.weapon-system {
+  display: inline-block;
+  padding: 5px 8px;
+  margin-bottom: 15px;
+  background: #291111;
+  color: var(--red);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.weapon-card h4 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.weapon-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.weapon-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.weapon-stat span {
+  display: block;
+  color: #666;
+  font-size: 9px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.weapon-stat strong {
+  color: #eee;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+}
+
+.weapon-details {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--red-dark);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.weapon-details:hover {
+  background: var(--red);
+  color: white;
+}
+
+.arsenal-empty {
+  grid-column: 1 / -1;
+  padding: 35px 20px;
+  border: 1px dashed var(--border);
+  color: #777;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+  .arsenal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .arsenal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arsenal-search {
+    width: 100%;
+  }
+
+  .arsenal-results {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
   .page-view > p {
     font-size: 12px;
   }
