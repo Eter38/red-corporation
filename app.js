@@ -2,45 +2,52 @@
 document.addEventListener("DOMContentLoaded", () => {
   console.log("RED CORPORATION inicializada.");
 
-  // Navegação principal
   const menuItems = document.querySelectorAll(".nav-item");
+  const pages = document.querySelectorAll(".page-view");
+  const pageTitle = document.querySelector("#page-title");
+  const breadcrumb = document.querySelector("#breadcrumb-page");
 
-  menuItems.forEach((item) => {
-    item.addEventListener("click", (event) => {
-      event.preventDefault();
+  const pageNames = {
+    dashboard: "Central de operações",
+    personagens: "Personagens",
+    campanhas: "Campanhas",
+    biblioteca: "Biblioteca",
+    arsenal: "Arsenal",
+    cyberware: "Cyberware",
+    veiculos: "Veículos",
+    dados: "Rolagem de dados"
+  };
 
-      menuItems.forEach((link) => {
-        link.classList.remove("active");
-      });
+  function navigateTo(page) {
+    const targetPage = document.querySelector(`#page-${page}`);
 
-      item.classList.add("active");
+    if (!targetPage) return;
 
-      const section = item.textContent.trim();
-
-      console.log("Seção selecionada:", section);
+    pages.forEach((section) => {
+      section.hidden = true;
     });
-  });
 
-  // Acesso às campanhas
-  const campaignButton = document.querySelector(".primary-button");
+    targetPage.hidden = false;
 
-  if (campaignButton) {
-    campaignButton.addEventListener("click", () => {
-      alert("Módulo de campanhas em desenvolvimento.");
+    menuItems.forEach((item) => {
+      item.classList.toggle("active", item.dataset.page === page);
+    });
+
+    pageTitle.textContent = pageNames[page];
+    breadcrumb.textContent = page.toUpperCase();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
     });
   }
 
-  // Cards da central de acesso
-  const cards = document.querySelectorAll(".feature-card");
-
-  cards.forEach((card) => {
-    card.addEventListener("click", () => {
-      const title = card.querySelector("h4")?.textContent;
-
-      if (title) {
-        console.log("Módulo selecionado:", title);
-        alert(`${title} estará disponível em breve.`);
-      }
+  document.querySelectorAll("[data-page]").forEach((element) => {
+    element.addEventListener("click", (event) => {
+      event.preventDefault();
+      navigateTo(element.dataset.page);
     });
   });
+
+  navigateTo("dashboard");
 });
