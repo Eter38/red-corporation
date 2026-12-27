@@ -544,41 +544,66 @@ footer {
   }
 }
 
-/* MOBILE */
+/* MOBILE - PAGINAS INTERNAS */
 
 @media (max-width: 650px) {
   .page-view > h2 {
     font-size: 32px;
   }
 
+  .page-view > p {
+    font-size: 12px;
+  }
+}
+
 /* =================================
    RED CORPORATION - ARSENAL
 ================================= */
+
+#page-arsenal {
+  padding-bottom: 50px;
+}
+
+#page-arsenal .section {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-top: 35px;
+}
+
+#page-arsenal .section-heading {
+  border-bottom: 1px solid #ffffff0a;
+  padding-bottom: 15px;
+  margin-bottom: 22px;
+}
 
 .arsenal-toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 30px;
-  margin-bottom: 25px;
+  margin-top: 35px;
+  margin-bottom: 28px;
 }
 
 .arsenal-search {
   flex: 1;
   min-width: 220px;
-  padding: 15px 18px;
-  background: #111;
-  border: 1px solid var(--border);
+  padding: 17px 20px;
+  background: #101012;
+  border: 1px solid transparent;
+  border-radius: 5px;
   color: white;
   outline: none;
   font-family: 'Inter', sans-serif;
   font-size: 12px;
-  transition: .2s;
+  transition: .25s;
 }
 
 .arsenal-search:focus {
-  border-color: var(--red);
-  box-shadow: 0 0 15px #ed292922;
+  background: #151012;
+  border-color: #ed292966;
+  box-shadow: 0 0 20px #ed292915;
 }
 
 .arsenal-search::placeholder {
@@ -588,27 +613,33 @@ footer {
 .arsenal-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 25px;
+  gap: 10px;
+  margin-bottom: 30px;
 }
 
 .arsenal-filter {
-  padding: 11px 16px;
-  background: #111;
-  border: 1px solid var(--border);
-  color: #999;
+  padding: 12px 17px;
+  background: #101012;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #888;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
   cursor: pointer;
-  transition: .2s;
+  transition: .25s ease;
 }
 
-.arsenal-filter:hover,
-.arsenal-filter.active {
-  background: #291111;
-  border-color: var(--red);
+.arsenal-filter:hover {
+  background: #191012;
   color: white;
+}
+
+.arsenal-filter.active {
+  background: #ed292916;
+  border-color: #ed292955;
+  color: #ff4545;
+  box-shadow: 0 0 15px #ed292910;
 }
 
 .arsenal-results {
@@ -616,37 +647,44 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-bottom: 18px;
-  color: var(--muted);
-  font-size: 11px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #101012;
+  border-left: 2px solid #ed2929;
+  border-radius: 3px;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .arsenal-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 18px;
 }
 
 .weapon-card {
   position: relative;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 20px;
-  transition: .25s;
+  background: linear-gradient(145deg, #151517, #0c0c0e);
+  border: 1px solid #ffffff0a;
+  border-radius: 7px;
+  padding: 23px;
+  transition: .3s ease;
 }
 
 .weapon-card:hover {
-  border-color: var(--red-dark);
-  transform: translateY(-3px);
-  background: var(--panel-hover);
+  border-color: #ed292955;
+  box-shadow: 0 8px 30px #00000066;
+  transform: translateY(-4px);
 }
 
 .weapon-system {
   display: inline-block;
-  padding: 5px 8px;
-  margin-bottom: 15px;
-  background: #291111;
-  color: var(--red);
+  padding: 6px 9px;
+  margin-bottom: 16px;
+  background: #ed292918;
+  border-radius: 3px;
+  color: #ff4545;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -654,23 +692,24 @@ footer {
 
 .weapon-card h4 {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 22px;
-  margin-bottom: 6px;
+  font-size: 23px;
+  margin-bottom: 8px;
+  color: #f2f2f2;
 }
 
 .weapon-card p {
-  color: var(--muted);
+  color: #888;
   font-size: 11px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .weapon-stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid var(--border);
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff0d;
 }
 
 .weapon-stat span {
@@ -690,31 +729,48 @@ footer {
 .weapon-details {
   display: block;
   width: 100%;
-  margin-top: 18px;
-  padding: 12px;
-  background: transparent;
-  border: 1px solid var(--red-dark);
-  color: var(--red);
+  margin-top: 20px;
+  padding: 13px;
+  background: #ed292910;
+  border: 1px solid #ed292944;
+  border-radius: 4px;
+  color: #ff4545;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
   cursor: pointer;
-  transition: .2s;
+  transition: .25s;
 }
 
 .weapon-details:hover {
-  background: var(--red);
+  background: #ed2929;
+  box-shadow: 0 0 18px #ed292944;
   color: white;
 }
 
 .arsenal-empty {
   grid-column: 1 / -1;
-  padding: 35px 20px;
-  border: 1px dashed var(--border);
+  padding: 55px 20px;
+  background: #101012;
+  border: 1px dashed #ffffff12;
+  border-radius: 7px;
   color: #777;
   text-align: center;
   font-size: 12px;
 }
+
+.arsenal-empty p:first-child {
+  color: #ff4545;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.arsenal-empty p:last-child {
+  color: #666;
+}
+
+/* RESPONSIVIDADE DO ARSENAL */
 
 @media (max-width: 1050px) {
   .arsenal-grid {
@@ -735,147 +791,7 @@ footer {
     align-items: flex-start;
     flex-direction: column;
   }
-}
 
-  .page-view > p {
-    font-size: 12px;
-  }
-}
-/* =================================
-   RED CORPORATION - ARSENAL REDESIGN
-================================= */
-
-#page-arsenal {
-  padding-bottom: 50px;
-}
-
-#page-arsenal .section {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 0;
-  margin-top: 35px;
-}
-
-#page-arsenal .section-heading {
-  border-bottom: 1px solid #ffffff0d;
-  padding-bottom: 15px;
-  margin-bottom: 20px;
-}
-
-.arsenal-toolbar {
-  margin-top: 35px;
-}
-
-.arsenal-search {
-  background: #0d0d0f;
-  border: 1px solid #ffffff0d;
-  border-radius: 6px;
-  padding: 17px 20px;
-  color: #fff;
-}
-
-.arsenal-search:focus {
-  border-color: #ed2929;
-  box-shadow: 0 0 20px #ed292915;
-}
-
-.arsenal-filters {
-  gap: 10px;
-}
-
-.arsenal-filter {
-  background: #101012;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  color: #888;
-  padding: 12px 17px;
-  transition: all .25s ease;
-}
-
-.arsenal-filter:hover {
-  background: #191012;
-  color: #fff;
-}
-
-.arsenal-filter.active {
-  background: #ed292916;
-  border-color: #ed292955;
-  color: #ff4545;
-  box-shadow: 0 0 15px #ed292910;
-}
-
-.arsenal-results {
-  background: #0d0d0f;
-  padding: 15px 18px;
-  border-left: 2px solid #ed2929;
-  border-radius: 3px;
-  color: #888;
-}
-
-.arsenal-grid {
-  gap: 18px;
-}
-
-.weapon-card {
-  background: linear-gradient(145deg, #151517, #0c0c0e);
-  border: 1px solid #ffffff0a;
-  border-radius: 7px;
-  padding: 23px;
-  transition: .3s ease;
-}
-
-.weapon-card:hover {
-  border-color: #ed292955;
-  box-shadow: 0 8px 30px #00000066;
-  transform: translateY(-4px);
-}
-
-.weapon-system {
-  background: #ed292918;
-  border-radius: 3px;
-  color: #ff4545;
-}
-
-.weapon-card h4 {
-  color: #f2f2f2;
-}
-
-.weapon-stats {
-  border-top: 1px solid #ffffff0d;
-}
-
-.weapon-details {
-  background: #ed292910;
-  border: 1px solid #ed292944;
-  border-radius: 4px;
-  color: #ff4545;
-}
-
-.weapon-details:hover {
-  background: #ed2929;
-  box-shadow: 0 0 18px #ed292944;
-}
-
-.arsenal-empty {
-  background: #101012;
-  border: 1px dashed #ffffff12;
-  border-radius: 7px;
-  padding: 50px 20px;
-}
-
-.arsenal-empty p:first-child {
-  color: #ff4545;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.arsenal-empty p:last-child {
-  color: #666;
-}
-
-@media (max-width: 650px) {
   .arsenal-filter {
     padding: 10px 12px;
     font-size: 9px;
